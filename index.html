@@ -34,7 +34,7 @@
       z-index: 30;
       background: var(--ruby-dark);
       color: #fff;
-      padding: 12px 16px;
+      padding: 12px 16px 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
 
@@ -74,65 +74,66 @@
       text-align: right;
     }
 
-    .toolbar {
+    /* 12-month quick bar (no text typing required) */
+    .month-bar-wrap {
       margin-top: 10px;
-      display: grid;
-      grid-template-columns: 1fr auto auto auto;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .toolbar input, .toolbar button {
-      border-radius: 8px;
-      border: none;
-      padding: 9px 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
+    .month-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 4px;
+      flex: 1;
     }
 
-    .toolbar input {
-      background: #fff;
-      color: var(--text);
-      outline: 2px solid transparent;
+    .month-tab {
+      flex: 0 0 auto;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .toolbar input:focus { outline-color: #f59e0b; }
-
-    .toolbar button {
-      background: #fff;
+    .month-tab:hover,
+    .month-tab.active {
+      background: #fef3c7;
       color: var(--ruby-dark);
+      border-color: #fef3c7;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      background: #fff;
+      color: var(--ruby-dark);
     }
 
-    .toolbar button.secondary {
+    .action-btn.gold {
       background: #fef3c7;
       color: var(--gold-dark);
     }
-
-    .search-results {
-      max-width: 1280px;
-      margin: 10px auto 0;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: none;
-    }
-
-    .search-results.active { display: block; }
-
-    .search-item {
-      padding: 7px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-
-    .search-item:hover { background: var(--pink-soft); }
 
     main {
       max-width: 1280px;
@@ -153,6 +154,7 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      scroll-margin-top: 128px;
     }
 
     .month-header {
@@ -237,7 +239,6 @@
       background: var(--ruby-dark);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -322,9 +323,17 @@
       font-size: 0.8rem;
     }
 
-    @media (max-width: 640px) {
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      #searchInput { grid-column: 1 / -1; }
+    @media (max-width: 720px) {
+      .month-bar-wrap { flex-wrap: wrap; }
+      .header-actions { width: 100%; justify-content: flex-end; }
+      .month-card { scroll-margin-top: 165px; }
+    }
+
+    @media print {
+      header.app-header, .modal-backdrop { display: none !important; }
+      main { grid-template-columns: repeat(2, 1fr) !important; margin: 0; padding: 0; }
+      .month-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
   </style>
 </head>
@@ -345,26 +354,24 @@
       <div class="today-pill" id="todayBanner">ယနေ့ ရက်စွဲ တွက်ချက်နေသည်...</div>
     </div>
 
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="ရှာရန် — လ၊ ရက်၊ အင်္ဂလိပ်/မြန်မာလ၊ ဥပုသ်၊ မှတ်စု..." />
-      <button id="todayBtn" type="button">ယနေ့သို့</button>
-      <button id="mappingBtn" class="secondary" type="button">၁၂ လ တွဲကြည့်</button>
-      <button id="tasksBtn" class="secondary" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
+    <div class="month-bar-wrap">
+      <div id="monthTabs" class="month-tabs" aria-label="အင်္ဂလိပ် ၁၂ လ ရွေးချယ်ရန်"></div>
+      <div class="header-actions">
+        <button id="todayBtn" class="action-btn" type="button">ယနေ့သို့</button>
+        <button id="mappingBtn" class="action-btn gold" type="button">၁၂ လ တွဲကြည့်</button>
+        <button id="tasksBtn" class="action-btn gold" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
+      </div>
     </div>
-
-    <div id="searchResults" class="search-results"></div>
   </header>
 
   <main id="calendarGrid"></main>
 
-  <!-- 12 Months English <-> Myanmar Lookup Modal -->
   <div id="mappingModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
-        <h3>အင်္ဂလိပ် ↔ မြန်မာ ၁၂ လ ရှာဖွေ/တွဲကြည့်ရန်</h3>
+        <h3>အင်္ဂလိပ် ↔ မြန်မာ ၁၂ လ တွဲကြည့်ရန်</h3>
         <button class="close-btn" data-close="mappingModal">ပိတ်ရန်</button>
       </div>
-      <input id="mappingFilter" type="search" placeholder="ဥပမာ — March, တပေါင်း, ဝါဆို, July..." style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;" />
       <table class="mapping-table">
         <thead>
           <tr>
@@ -378,7 +385,6 @@
     </div>
   </div>
 
-  <!-- Tasks / Notes Modal -->
   <div id="tasksModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
@@ -389,7 +395,6 @@
     </div>
   </div>
 
-  <!-- Single Day Note Modal -->
   <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-head">
@@ -413,11 +418,11 @@
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
+    const ENG_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const MM_WEEKDAYS_SHORT = ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'];
     const MM_WEEKDAYS_FULL = ['၁ တနင်္ဂနွေ', '၂ တနင်္လာ', '၃ အင်္ဂါ', '၄ ဗုဒ္ဓဟူး', '၅ ကြာသပတေး', '၆ သောကြာ', '၇ စနေ'];
 
-    // Myanmar lunar cycle: odd months = 29 days (dark 13 -> new moon), even months = 30 days (dark 14 -> new moon)
     const MM_MONTHS = [
       { name: 'တန်ခူးလ', len: 29 },
       { name: 'ကဆုန်လ', len: 30 },
@@ -444,10 +449,9 @@
       '2027-12-25': 'ခရစ္စမတ်နေ့'
     };
 
-    // Anchor: 2027-01-01 is နတ်တော်လဆုတ် (၈) ရက် (index 8 in MM_MONTHS -> day 23 of 29)
     const ANCHOR_DATE = new Date(Date.UTC(2027, 0, 1));
-    const ANCHOR_MM_MONTH_IDX = 8; // နတ်တော်လ (29 days)
-    const ANCHOR_MM_DAY = 23;      // waxing 1..15, waning 16..28, new moon 29
+    const ANCHOR_MM_MONTH_IDX = 8;
+    const ANCHOR_MM_DAY = 23;
 
     function getMyanmarInfo(dateObj) {
       const utc = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
@@ -502,6 +506,7 @@
 
     let tasks = loadTasks();
     let activeKey = null;
+    const monthMmMap = Array.from({ length: 12 }, () => new Set());
 
     function updateTaskCount() {
       const entries = Object.values(tasks).filter(t => t && t.text && t.text.trim());
@@ -517,7 +522,11 @@
         `<span>${mm.label}</span>`;
     }
 
-    const monthMmMap = Array.from({ length: 12 }, () => new Set());
+    function setActiveTab(mIdx) {
+      document.querySelectorAll('.month-tab').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === mIdx);
+      });
+    }
 
     function renderCalendar() {
       const grid = document.getElementById('calendarGrid');
@@ -530,6 +539,7 @@
         const card = document.createElement('section');
         card.className = 'month-card';
         card.id = `month-${m}`;
+        card.dataset.monthIndex = String(m);
 
         const firstDay = new Date(YEAR, m, 1);
         const daysInMonth = new Date(YEAR, m + 1, 0).getDate();
@@ -585,9 +595,46 @@
         grid.appendChild(card);
       }
 
+      renderMonthTabs();
+
       grid.querySelectorAll('.day-cell[data-key]').forEach(el => {
         el.addEventListener('click', () => openDayModal(el.dataset.key));
       });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]) {
+            setActiveTab(Number(visible[0].target.dataset.monthIndex));
+          }
+        },
+        { rootMargin: '-140px 0px -60% 0px', threshold: 0.05 }
+      );
+
+      document.querySelectorAll('.month-card').forEach(card => observer.observe(card));
+    }
+
+    function renderMonthTabs() {
+      const tabsEl = document.getElementById('monthTabs');
+      tabsEl.innerHTML = ENG_SHORT.map((shortName, m) => {
+        const mmShort = Array.from(monthMmMap[m])
+          .map(n => n.replace(/လ$/, '').slice(0, 3))
+          .join('/');
+        return `<button class="month-tab" type="button" data-month="${m}">${shortName} (${mmShort})</button>`;
+      }).join('');
+
+      tabsEl.querySelectorAll('.month-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = Number(btn.dataset.month);
+          setActiveTab(m);
+          document.getElementById(`month-${m}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      const now = new Date();
+      setActiveTab(now.getFullYear() === YEAR ? now.getMonth() : 0);
     }
 
     function openDayModal(key) {
@@ -648,88 +695,34 @@
     window.jumpToKey = function(key) {
       const mIdx = Number(key.split('-')[1]) - 1;
       document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-      const target = document.getElementById(`month-${mIdx}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveTab(mIdx);
+      document.getElementById(`month-${mIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    function renderMappingTable(filter = '') {
-      const q = filter.trim().toLowerCase();
+    function renderMappingTable() {
       const body = document.getElementById('mappingBody');
-      const rows = [];
-
-      for (let m = 0; m < 12; m++) {
-        const eng = ENG_MONTHS[m];
+      body.innerHTML = ENG_MONTHS.map((eng, m) => {
         const mmList = Array.from(monthMmMap[m]).join(', ');
-        if (!q || eng.toLowerCase().includes(q) || mmList.includes(q)) {
-          rows.push(`
-            <tr>
-              <td><strong>${eng}</strong></td>
-              <td>${mmList}</td>
-              <td><button onclick="jumpToKey('${YEAR}-${pad(m + 1)}-01')" style="border:1px solid var(--border);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">ကြည့်ရန်</button></td>
-            </tr>
-          `);
-        }
-      }
-      body.innerHTML = rows.join('') || '<tr><td colspan="3">ကိုက်ညီသော လ မတွေ့ပါ။</td></tr>';
+        return `
+          <tr>
+            <td><strong>${eng}</strong></td>
+            <td>${mmList}</td>
+            <td><button onclick="jumpToKey('${YEAR}-${pad(m + 1)}-01')" style="border:1px solid var(--border);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">ကြည့်ရန်</button></td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    // Search across English, Myanmar, holidays, and saved tasks
-    const searchInput = document.getElementById('searchInput');
-    const searchResults = document.getElementById('searchResults');
-
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) {
-        searchResults.classList.remove('active');
-        searchResults.innerHTML = '';
-        return;
-      }
-
-      const matches = [];
-      for (let m = 0; m < 12; m++) {
-        const daysInMonth = new Date(YEAR, m + 1, 0).getDate();
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dt = new Date(YEAR, m, d);
-          const key = toKey(YEAR, m, d);
-          const mm = getMyanmarInfo(dt);
-          const holiday = HOLIDAYS_BY_KEY[key] || '';
-          const note = (tasks[key] && tasks[key].text) || '';
-          const hay = `${ENG_MONTHS[m]} ${d} ${key} ${mm.label} ${holiday} ${note}`.toLowerCase();
-
-          if (hay.includes(q)) {
-            matches.push({ key, title: `${ENG_MONTHS[m]} ${d}, ${YEAR} — ${mm.label}`, sub: holiday || note || '' });
-          }
-          if (matches.length >= 20) break;
-        }
-        if (matches.length >= 20) break;
-      }
-
-      searchResults.classList.add('active');
-      searchResults.innerHTML = matches.length
-        ? matches.map(item => `
-            <div class="search-item" onclick="jumpToKey('${item.key}')">
-              <span><strong>${item.title}</strong></span>
-              <span style="color:var(--ruby);">${item.sub}</span>
-            </div>
-          `).join('')
-        : '<div style="padding:6px;color:var(--muted);">ရှာဖွေမှုနှင့် ကိုက်ညီသော ရက်စွဲ မတွေ့ပါ။</div>';
-    });
-
-    // Controls
     document.getElementById('todayBtn').addEventListener('click', () => {
       const now = new Date();
       const targetIdx = now.getFullYear() === YEAR ? now.getMonth() : 0;
+      setActiveTab(targetIdx);
       document.getElementById(`month-${targetIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     document.getElementById('mappingBtn').addEventListener('click', () => {
-      document.getElementById('mappingFilter').value = '';
-      renderMappingTable('');
+      renderMappingTable();
       document.getElementById('mappingModal').classList.add('open');
-    });
-
-    document.getElementById('mappingFilter').addEventListener('input', (e) => {
-      renderMappingTable(e.target.value);
     });
 
     document.getElementById('tasksBtn').addEventListener('click', () => {
@@ -767,7 +760,6 @@
       });
     });
 
-    // Init
     renderTodayBanner();
     renderCalendar();
     updateTaskCount();
