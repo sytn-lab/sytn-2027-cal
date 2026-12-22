@@ -50,15 +50,18 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand img {
-      width: 48px;
-      height: 48px;
+      width: auto;
+      height: 52px;
+      max-width: 120px;
       object-fit: contain;
       background: #fff;
-      border-radius: 10px;
-      padding: 3px;
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
     }
 
     .brand-title { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
@@ -69,12 +72,13 @@
       border: 1px solid rgba(255,255,255,0.28);
       border-radius: 10px;
       padding: 6px 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       line-height: 1.35;
       text-align: right;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
-    /* 12-month quick bar (no text typing required) */
     .month-bar-wrap {
       margin-top: 10px;
       display: flex;
@@ -89,6 +93,7 @@
       scrollbar-width: thin;
       padding-bottom: 4px;
       flex: 1;
+      min-width: 0;
     }
 
     .month-tab {
@@ -97,7 +102,7 @@
       color: #fff;
       border: 1px solid rgba(255,255,255,0.25);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -115,6 +120,7 @@
     .header-actions {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
@@ -154,7 +160,7 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      scroll-margin-top: 128px;
+      scroll-margin-top: 132px;
     }
 
     .month-header {
@@ -165,6 +171,7 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
+      gap: 8px;
     }
 
     .weekdays, .days-grid {
@@ -324,9 +331,10 @@
     }
 
     @media (max-width: 720px) {
+      .today-pill { text-align: left; width: 100%; }
       .month-bar-wrap { flex-wrap: wrap; }
-      .header-actions { width: 100%; justify-content: flex-end; }
-      .month-card { scroll-margin-top: 165px; }
+      .header-actions { width: 100%; justify-content: flex-start; }
+      .month-card { scroll-margin-top: 195px; }
     }
 
     @media print {
@@ -342,9 +350,9 @@
     <div class="header-top">
       <div class="brand">
         <img
-          src="./images/bw-logo.png"
-          alt="စိန်ရတနာ တံဆိပ်"
-          onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/bw-logo.png';"
+          src="./images/sytn-logo-n.png"
+          alt="စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် တံဆိပ်"
+          onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/sytn-logo-n.png';"
         />
         <div>
           <div class="brand-title">ပြက္ခဒိန်</div>
@@ -619,10 +627,8 @@
     function renderMonthTabs() {
       const tabsEl = document.getElementById('monthTabs');
       tabsEl.innerHTML = ENG_SHORT.map((shortName, m) => {
-        const mmShort = Array.from(monthMmMap[m])
-          .map(n => n.replace(/လ$/, '').slice(0, 3))
-          .join('/');
-        return `<button class="month-tab" type="button" data-month="${m}">${shortName} (${mmShort})</button>`;
+        const mmFull = Array.from(monthMmMap[m]).join(' / ');
+        return `<button class="month-tab" type="button" data-month="${m}">${shortName} (${mmFull})</button>`;
       }).join('');
 
       tabsEl.querySelectorAll('.month-tab').forEach(btn => {
