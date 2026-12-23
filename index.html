@@ -438,7 +438,7 @@
         />
         <div class="ledger-school">
           <h1>စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက်</h1>
-          <p>မြို့ပတ်ကျောင်းလမ်း၊ ဒဂုံမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</p>
+          <p>မြို့မကျောင်းလမ်း၊ ဒဂုံမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</p>
         </div>
         <div class="ledger-title-box">
           <div class="ledger-title-main">ပြက္ခဒိန်</div>
@@ -662,7 +662,7 @@
         cCard.className = 'classic-card';
         cCard.id = `classic-month-${m}`;
         cCard.innerHTML = `
-          <div class="classic-head"><span>${ENG_MONTHS[m]} ${YEAR}</span><span>${mmNames.join(' / ')}</span></div>
+          <div class="classic-head"><span>${ENG_MONTHS[m]} ${YEAR}</span><span>${mmNames.map(n => n.replace(/လ$/, '')).join(' / ')}</span></div>
           <div class="classic-weekdays">${MM_WEEKDAYS_SHORT.map(w => `<div>${w}</div>`).join('')}</div>
           <div class="classic-days">${classicCells}</div>
         `;
@@ -680,8 +680,8 @@
     function renderTabs() {
       const tabs = document.getElementById('monthTabs');
       tabs.innerHTML = ENG_SHORT.map((s, m) => {
-        const mmFull = Array.from(monthMmMap[m]).join(' / ');
-        return `<button class="month-tab" type="button" data-m="${m}">${s} (${mmFull})</button>`;
+        const mmClean = Array.from(monthMmMap[m]).map(n => n.replace(/လ$/, '')).join('/');
+        return `<button class="month-tab" type="button" data-m="${m}">${s} (${mmClean})</button>`;
       }).join('');
       tabs.querySelectorAll('.month-tab').forEach(btn => {
         btn.addEventListener('click', () => jumpMonth(Number(btn.dataset.m)));
@@ -731,7 +731,7 @@
       document.getElementById('mapBody').innerHTML = ENG_MONTHS.map((eng, m) => `
         <tr>
           <td><strong>${eng}</strong></td>
-          <td>${Array.from(monthMmMap[m]).join(', ')}</td>
+          <td>${Array.from(monthMmMap[m]).map(n => n.replace(/လ$/, '')).join(', ')}</td>
           <td><button class="close-btn" onclick="closeAllModals();jumpMonth(${m});">သွားရန်</button></td>
         </tr>
       `).join('');
