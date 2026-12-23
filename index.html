@@ -12,11 +12,12 @@
       --pink-soft: #fde8e8;
       --gold-dark: #7c5200;
       --gold-soft: #fef3c7;
-      --bg: #faf7f5;
-      --card: #ffffff;
-      --border: #e5d8d5;
-      --text: #1f2937;
-      --muted: #6b7280;
+      --bg: #ece8e6;
+      --paper: #ffffff;
+      --border: #4a4a4a;
+      --border-soft: #9ca3af;
+      --text: #111827;
+      --muted: #4b5563;
     }
 
     * { box-sizing: border-box; }
@@ -28,224 +29,328 @@
       color: var(--text);
     }
 
-    header.app-header {
+    /* Top bar (screen only) */
+    .top-controls {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: var(--ruby-dark);
       color: #fff;
-      padding: 12px 16px 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    }
-
-    .header-top {
+      padding: 8px 12px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: auto;
-      height: 52px;
-      max-width: 120px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 8px;
-      padding: 2px;
-      flex-shrink: 0;
-    }
-
-    .brand-title { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
-    .brand-sub { font-size: 0.85rem; opacity: 0.92; }
-
-    .today-pill {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      line-height: 1.35;
-      text-align: right;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    .month-bar-wrap {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
       gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
 
     .month-tabs {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
-      scrollbar-width: thin;
-      padding-bottom: 4px;
       flex: 1;
-      min-width: 0;
+      min-width: 220px;
+      padding-bottom: 2px;
     }
 
     .month-tab {
       flex: 0 0 auto;
       background: rgba(255,255,255,0.14);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
+      padding: 4px 10px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .month-tab:hover,
-    .month-tab.active {
+    .month-tab.active, .month-tab:hover {
       background: #fef3c7;
       color: var(--ruby-dark);
-      border-color: #fef3c7;
     }
 
-    .header-actions {
+    .ctrl-btns {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-      flex-shrink: 0;
+      gap: 6px;
+      align-items: center;
     }
 
-    .action-btn {
+    .view-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
       border: none;
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
+      background: transparent;
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      background: #fff;
+    }
+
+    .view-btn.active {
+      background: #fef3c7;
       color: var(--ruby-dark);
     }
 
-    .action-btn.gold {
-      background: #fef3c7;
-      color: var(--gold-dark);
+    .ctrl-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--ruby-dark);
+      white-space: nowrap;
     }
 
-    main {
-      max-width: 1280px;
-      margin: 16px auto 48px;
-      padding: 0 12px;
+    .sheet-wrap {
+      max-width: 1180px;
+      margin: 14px auto 48px;
+      padding: 0 10px;
+    }
+
+    .sheet {
+      background: var(--paper);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 16px 18px 24px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+
+    /* Ledger header matching 647.jpg */
+    .ledger-banner {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ruby-dark);
+    }
+
+    .ledger-logo {
+      width: 116px;
+      height: 76px;
+      object-fit: contain;
+    }
+
+    .ledger-school {
+      text-align: center;
+    }
+
+    .ledger-school h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.25;
+    }
+
+    .ledger-school p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ledger-title-box {
+      text-align: center;
+    }
+
+    .ledger-title-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--ruby-dark);
+      line-height: 1.05;
+      letter-spacing: 1px;
+    }
+
+    .ledger-year-row {
+      margin-top: 5px;
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .ledger-year-pill {
+      background: var(--ruby-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .ornament-strip {
+      height: 14px;
+      margin: 6px 0 12px;
+      background: repeating-radial-gradient(circle at 7px 12px, transparent 0 4px, var(--ruby-dark) 4px 5.2px, transparent 5.2px 14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Two-column ledger months */
+    .ledger-months-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    @media (min-width: 900px) {
-      main { grid-template-columns: repeat(2, 1fr); }
+    .ledger-month {
+      scroll-margin-top: 90px;
     }
 
-    .month-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      scroll-margin-top: 132px;
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.8rem;
     }
 
-    .month-header {
-      background: var(--ruby-dark);
+    .ledger-table th {
+      background: #4b5563;
       color: #fff;
-      padding: 10px 14px;
+      border: 1px solid #374151;
+      padding: 6px 4px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .ledger-table th.col-eng { width: 17%; }
+    .ledger-table th.col-mm  { width: 29%; }
+    .ledger-table th.col-day { width: 14%; }
+    .ledger-table th.col-note { width: 40%; }
+
+    .ledger-table td {
+      border: 1px solid #9ca3af;
+      padding: 4px 5px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .cell-eng {
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 0.74rem;
+    }
+
+    .cell-mm {
+      text-align: center;
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+
+    .cell-day {
+      text-align: center;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .cell-note {
+      font-size: 0.74rem;
+      color: #1f2937;
+      border-bottom: 1px dotted #6b7280 !important;
+      position: relative;
+    }
+
+    .ledger-table tr.is-holiday td {
+      background: var(--pink-soft);
+      color: var(--ruby);
+      font-weight: 700;
+    }
+
+    .ledger-table tr.is-sabbath td {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .ledger-table tr.is-today td {
+      outline: 2px solid var(--ruby-dark);
+      outline-offset: -2px;
+    }
+
+    .event-sub {
+      display: block;
+      font-size: 0.69rem;
+      margin-top: 2px;
+    }
+
+    /* Classic grid mode */
+    body.mode-classic .ledger-banner,
+    body.mode-classic .ornament-strip,
+    body.mode-classic .ledger-months-grid {
+      display: none;
+    }
+
+    .classic-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    body.mode-classic .classic-grid {
+      display: grid;
+    }
+
+    .classic-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      scroll-margin-top: 90px;
+    }
+
+    .classic-head {
+      background: #1f3a5f;
+      color: #fff;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-weight: 700;
-      gap: 8px;
     }
 
-    .weekdays, .days-grid {
+    .classic-weekdays, .classic-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
     }
 
-    .weekdays div {
+    .classic-weekdays div {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 7px 4px;
-      background: #f5ecea;
-      color: var(--ruby-dark);
-      border-bottom: 1px solid var(--border);
+      padding: 6px 2px;
+      background: #e2e8f0;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
     }
 
-    .day-cell {
-      min-height: 76px;
-      padding: 6px;
-      border-right: 1px solid #f0e6e4;
-      border-bottom: 1px solid #f0e6e4;
+    .classic-cell {
+      min-height: 70px;
+      padding: 5px;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
+      font-size: 0.72rem;
     }
 
-    .day-cell:nth-child(7n) { border-right: none; }
-    .day-cell.empty { background: #fcfaf9; cursor: default; }
+    .classic-cell.holiday { background: #ffebee; color: #b91c1c; font-weight: 700; }
+    .classic-cell.sabbath { background: #fff8e1; color: #7c5200; font-weight: 700; }
+    .classic-cell.is-today { outline: 2px solid #1f3a5f; outline-offset: -2px; }
 
-    .day-top {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.78rem;
-    }
-
-    .eng-day { font-weight: 700; color: var(--text); }
-    .mm-lunar { text-align: center; font-size: 0.72rem; color: var(--muted); }
-    .mm-weekday { font-size: 0.68rem; color: var(--muted); }
-
-    .day-event {
-      margin-top: 4px;
-      font-size: 0.68rem;
-      line-height: 1.25;
-      border-radius: 5px;
-      padding: 2px 4px;
-    }
-
-    .day-cell.holiday { background: var(--pink-soft); }
-    .day-cell.holiday .eng-day,
-    .day-cell.holiday .day-event { color: var(--ruby); font-weight: 700; }
-
-    .day-cell.sabbath { background: var(--gold-soft); }
-    .day-cell.sabbath .day-event { color: var(--gold-dark); font-weight: 700; }
-
-    .day-cell.is-today {
-      outline: 2.5px solid var(--ruby-dark);
-      outline-offset: -2.5px;
-    }
-
-    .note-dot {
-      position: absolute;
-      bottom: 4px;
-      right: 5px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ruby-dark);
-    }
-
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -256,144 +361,119 @@
       padding: 16px;
       z-index: 60;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
       background: #fff;
       width: 100%;
       max-width: 640px;
       max-height: 85vh;
       overflow-y: auto;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 16px;
     }
-
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e5e7eb;
       padding-bottom: 8px;
+      margin-bottom: 10px;
     }
-
-    .modal-head h3 { margin: 0; color: var(--ruby-dark); font-size: 1.05rem; }
-
-    .close-btn {
-      background: #f3f4f6;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    table.mapping-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    table.mapping-table th, table.mapping-table td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-
-    table.mapping-table th {
-      background: var(--ruby-dark);
-      color: #fff;
-    }
-
+    .modal-head h3 { margin: 0; color: var(--ruby-dark); font-size: 1rem; }
+    .close-btn { border: none; background: #f3f4f6; padding: 6px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; }
     .task-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
       padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
       margin-bottom: 8px;
     }
+    .task-row.done .task-text { text-decoration: line-through; color: #6b7280; }
+    table.map-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.map-tbl th, table.map-tbl td { border: 1px solid #d1d5db; padding: 7px 9px; }
+    table.map-tbl th { background: var(--ruby-dark); color: #fff; }
 
-    .task-row.done .task-text { text-decoration: line-through; color: var(--muted); }
-
-    .task-actions button {
-      margin-left: 4px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 6px;
-      padding: 4px 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-
-    @media (max-width: 720px) {
-      .today-pill { text-align: left; width: 100%; }
-      .month-bar-wrap { flex-wrap: wrap; }
-      .header-actions { width: 100%; justify-content: flex-start; }
-      .month-card { scroll-margin-top: 195px; }
+    @media (max-width: 860px) {
+      .ledger-banner { grid-template-columns: 1fr; text-align: center; }
+      .ledger-logo { margin: 0 auto; }
+      .ledger-months-grid, .classic-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
-      header.app-header, .modal-backdrop { display: none !important; }
-      main { grid-template-columns: repeat(2, 1fr) !important; margin: 0; padding: 0; }
-      .month-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .top-controls, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .sheet-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .sheet { border: none; box-shadow: none; padding: 0; }
+      .ledger-table tr { break-inside: avoid; page-break-inside: avoid; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
+  <div class="top-controls">
+    <div id="monthTabs" class="month-tabs"></div>
+    <div class="ctrl-btns">
+      <div class="view-switch">
+        <button id="btnLedger" class="view-btn active" type="button">စိန်ရတနာပုံစံ</button>
+        <button id="btnClassic" class="view-btn" type="button">ရိုးရာပုံစံ</button>
+      </div>
+      <button id="todayBtn" class="ctrl-btn" type="button">ယနေ့ (<span id="todayLabel"></span>)</button>
+      <button id="mapBtn" class="ctrl-btn" type="button">၁၂ လ တွဲကြည့်</button>
+      <button id="tasksBtn" class="ctrl-btn" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
+      <button id="printBtn" class="ctrl-btn" type="button">ပရင့်ထုတ်ရန်</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet">
+      <div class="ledger-banner">
         <img
+          class="ledger-logo"
           src="./images/sytn-logo-n.png"
           alt="စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် တံဆိပ်"
           onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/sytn-logo-n.png';"
         />
-        <div>
-          <div class="brand-title">ပြက္ခဒိန်</div>
-          <div class="brand-sub">၂၀၂၇ | ၁၃၈၈ - ၁၃၈၉</div>
+        <div class="ledger-school">
+          <h1>စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက်</h1>
+          <p>မြို့ပတ်ကျောင်းလမ်း၊ ဒဂုံမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</p>
+        </div>
+        <div class="ledger-title-box">
+          <div class="ledger-title-main">ပြက္ခဒိန်</div>
+          <div class="ledger-year-row">
+            <span class="ledger-year-pill">၂၀၂၇</span>
+            <span class="ledger-year-pill">၁၃၈၈ - ၁၃၈၉</span>
+          </div>
         </div>
       </div>
-      <div class="today-pill" id="todayBanner">ယနေ့ ရက်စွဲ တွက်ချက်နေသည်...</div>
-    </div>
 
-    <div class="month-bar-wrap">
-      <div id="monthTabs" class="month-tabs" aria-label="အင်္ဂလိပ် ၁၂ လ ရွေးချယ်ရန်"></div>
-      <div class="header-actions">
-        <button id="todayBtn" class="action-btn" type="button">ယနေ့သို့</button>
-        <button id="mappingBtn" class="action-btn gold" type="button">၁၂ လ တွဲကြည့်</button>
-        <button id="tasksBtn" class="action-btn gold" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
-      </div>
-    </div>
-  </header>
+      <div class="ornament-strip"></div>
 
-  <main id="calendarGrid"></main>
-
-  <div id="mappingModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>အင်္ဂလိပ် ↔ မြန်မာ ၁၂ လ တွဲကြည့်ရန်</h3>
-        <button class="close-btn" data-close="mappingModal">ပိတ်ရန်</button>
-      </div>
-      <table class="mapping-table">
-        <thead>
-          <tr>
-            <th>အင်္ဂလိပ်လ</th>
-            <th>သက်ဆိုင်ရာ မြန်မာလများ (၂၀၂၇)</th>
-            <th>သွားရန်</th>
-          </tr>
-        </thead>
-        <tbody id="mappingBody"></tbody>
-      </table>
+      <div id="ledgerGrid" class="ledger-months-grid"></div>
+      <div id="classicGrid" class="classic-grid"></div>
     </div>
   </div>
 
-  <div id="tasksModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- Day Note Modal -->
+  <div id="dayModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="dayTitle">နေ့ရက် မှတ်စု</h3>
+        <button class="close-btn" data-close="dayModal">ပိတ်ရန်</button>
+      </div>
+      <p id="dayMeta" style="margin:0 0 8px;color:#4b5563;font-size:0.9rem;"></p>
+      <textarea id="dayInput" rows="4" placeholder="လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ သို့မဟုတ် မှတ်စု ရေးပါ..." style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"></textarea>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;">
+        <button id="delNoteBtn" class="close-btn" type="button">ဖျက်ရန်</button>
+        <button id="saveNoteBtn" type="button" style="background:var(--ruby-dark);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;">သိမ်းဆည်းရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasks Modal -->
+  <div id="tasksModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
         <h3>ရေးမှတ်ထားသော လုပ်ဆောင်ရန် လုပ်ကိစ္စများ</h3>
@@ -403,33 +483,38 @@
     </div>
   </div>
 
-  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- 12 Months Lookup Modal -->
+  <div id="mapModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="dayModalTitle">နေ့ရက် မှတ်စု</h3>
-        <button class="close-btn" data-close="dayModal">ပိတ်ရန်</button>
+        <h3>အင်္ဂလိပ် ↔ မြန်မာ ၁၂ လ တွဲကြည့်ရန်</h3>
+        <button class="close-btn" data-close="mapModal">ပိတ်ရန်</button>
       </div>
-      <p id="dayModalMeta" style="margin:0 0 10px;color:var(--muted);font-size:0.9rem;"></p>
-      <textarea id="dayNoteInput" rows="4" placeholder="ဤနေ့အတွက် မှတ်စု သို့မဟုတ် လုပ်ဆောင်ရန် ကိစ္စ ရေးပါ..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;"></textarea>
-      <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;">
-        <button id="deleteNoteBtn" class="close-btn" type="button">ဖျက်ရန်</button>
-        <button id="saveNoteBtn" type="button" style="background:var(--ruby-dark);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">သိမ်းဆည်းရန်</button>
-      </div>
+      <table class="map-tbl">
+        <thead>
+          <tr>
+            <th>အင်္ဂလိပ်လ</th>
+            <th>သက်ဆိုင်ရာ မြန်မာလများ (၂၀၂၇)</th>
+            <th>သွားရန်</th>
+          </tr>
+        </thead>
+        <tbody id="mapBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
     const YEAR = 2027;
     const STORAGE_KEY = 'sytn_2027_cal_tasks_v1';
+    const MODE_KEY = 'sytn_2027_cal_mode_v1';
 
     const ENG_MONTHS = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
     const ENG_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
     const MM_WEEKDAYS_SHORT = ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'];
-    const MM_WEEKDAYS_FULL = ['၁ တနင်္ဂနွေ', '၂ တနင်္လာ', '၃ အင်္ဂါ', '၄ ဗုဒ္ဓဟူး', '၅ ကြာသပတေး', '၆ သောကြာ', '၇ စနေ'];
+    const MM_WEEKDAYS_NUM = ['၁ တနင်္ဂနွေ', '၂ တနင်္လာ', '၃ အင်္ဂါ', '၄ ဗုဒ္ဓဟူး', '၅ ကြာသပတေး', '၆ သောကြာ', '၇ စနေ'];
 
     const MM_MONTHS = [
       { name: 'တန်ခူးလ', len: 29 },
@@ -446,8 +531,8 @@
       { name: 'တပေါင်းလ', len: 30 }
     ];
 
-    const HOLIDAYS_BY_KEY = {
-      '2027-01-01': 'နိုင်ငံတကာ နှစ်သစ်ကူးနေ့',
+    const HOLIDAYS = {
+      '2027-01-01': 'နှစ်သစ်ကူးနေ့',
       '2027-01-04': 'လွတ်လပ်ရေးနေ့',
       '2027-02-12': 'ပြည်ထောင်စုနေ့',
       '2027-03-02': 'တောင်သူလယ်သမားနေ့',
@@ -457,190 +542,156 @@
       '2027-12-25': 'ခရစ္စမတ်နေ့'
     };
 
-    const ANCHOR_DATE = new Date(Date.UTC(2027, 0, 1));
-    const ANCHOR_MM_MONTH_IDX = 8;
+    const ANCHOR = new Date(Date.UTC(2027, 0, 1));
+    const ANCHOR_MM_IDX = 8;
     const ANCHOR_MM_DAY = 23;
 
     function getMyanmarInfo(dateObj) {
       const utc = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
-      const diffDays = Math.round((utc - ANCHOR_DATE) / 86400000);
-
-      let mIdx = ANCHOR_MM_MONTH_IDX;
-      let d = ANCHOR_MM_DAY + diffDays;
-
-      while (d > MM_MONTHS[mIdx].len) {
-        d -= MM_MONTHS[mIdx].len;
-        mIdx = (mIdx + 1) % MM_MONTHS.length;
-      }
-      while (d < 1) {
-        mIdx = (mIdx - 1 + MM_MONTHS.length) % MM_MONTHS.length;
-        d += MM_MONTHS[mIdx].len;
-      }
-
-      const monthObj = MM_MONTHS[mIdx];
+      const diff = Math.round((utc - ANCHOR) / 86400000);
+      let mIdx = ANCHOR_MM_IDX;
+      let d = ANCHOR_MM_DAY + diff;
+      while (d > MM_MONTHS[mIdx].len) { d -= MM_MONTHS[mIdx].len; mIdx = (mIdx + 1) % 12; }
+      while (d < 1) { mIdx = (mIdx - 1 + 12) % 12; d += MM_MONTHS[mIdx].len; }
+      const mObj = MM_MONTHS[mIdx];
       let label = '';
       let isSabbath = false;
-
-      if (d <= 14) {
-        label = `${monthObj.name}ဆန်း (${d}) ရက်`;
-        if (d === 8) isSabbath = true;
-      } else if (d === 15) {
-        label = `${monthObj.name}ပြည့်`;
-        isSabbath = true;
-      } else if (d < monthObj.len) {
-        const waning = d - 15;
-        label = `${monthObj.name}ဆုတ် (${waning}) ရက်`;
-        if (waning === 8) isSabbath = true;
-      } else {
-        label = `${monthObj.name.replace(/လ$/, '')}လကွယ်နေ့`;
-        isSabbath = true;
-      }
-
-      return { monthIdx: mIdx, monthName: monthObj.name, day: d, label, isSabbath };
+      if (d <= 14) { label = `${mObj.name}ဆန်း ${d}`; if (d === 8) isSabbath = true; }
+      else if (d === 15) { label = `${mObj.name}ပြည့်`; isSabbath = true; }
+      else if (d < mObj.len) { const w = d - 15; label = `${mObj.name}ဆုတ် ${w}`; if (w === 8) isSabbath = true; }
+      else { label = `${mObj.name.replace(/လ$/, '')}လကွယ်`; isSabbath = true; }
+      return { monthName: mObj.name, label, isSabbath };
     }
 
     function pad(n) { return String(n).padStart(2, '0'); }
     function toKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
 
     function loadTasks() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
-      catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
     }
-
-    function saveTasks(tasks) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    function saveTasks(obj) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
       updateTaskCount();
     }
 
     let tasks = loadTasks();
     let activeKey = null;
+    let mode = localStorage.getItem(MODE_KEY) === 'classic' ? 'classic' : 'ledger';
     const monthMmMap = Array.from({ length: 12 }, () => new Set());
 
     function updateTaskCount() {
-      const entries = Object.values(tasks).filter(t => t && t.text && t.text.trim());
-      document.getElementById('taskCount').textContent = entries.length;
+      document.getElementById('taskCount').textContent =
+        Object.values(tasks).filter(t => t && t.text && t.text.trim()).length;
     }
 
-    function renderTodayBanner() {
-      const now = new Date();
-      const mm = getMyanmarInfo(now);
-      const wd = MM_WEEKDAYS_FULL[now.getDay()];
-      document.getElementById('todayBanner').innerHTML =
-        `<strong>ယနေ့:</strong> ${ENG_MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()} (${wd})<br>` +
-        `<span>${mm.label}</span>`;
-    }
-
-    function setActiveTab(mIdx) {
-      document.querySelectorAll('.month-tab').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === mIdx);
-      });
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById('calendarGrid');
-      grid.innerHTML = '';
+    function renderAll() {
+      const ledger = document.getElementById('ledgerGrid');
+      const classic = document.getElementById('classicGrid');
+      ledger.innerHTML = '';
+      classic.innerHTML = '';
 
       const now = new Date();
       const todayKey = toKey(now.getFullYear(), now.getMonth(), now.getDate());
+      document.getElementById('todayLabel').textContent = `${now.getDate()}-${now.getMonth() + 1}-${now.getFullYear()}`;
 
       for (let m = 0; m < 12; m++) {
-        const card = document.createElement('section');
-        card.className = 'month-card';
-        card.id = `month-${m}`;
-        card.dataset.monthIndex = String(m);
-
-        const firstDay = new Date(YEAR, m, 1);
         const daysInMonth = new Date(YEAR, m + 1, 0).getDate();
-        const startWeekday = firstDay.getDay();
+        const startWd = new Date(YEAR, m, 1).getDay();
+        const mmNames = [];
+        let rowsHtml = '';
+        let classicCells = '';
 
-        const mmNamesInMonth = [];
-        let cellsHtml = '';
-
-        for (let i = 0; i < startWeekday; i++) {
-          cellsHtml += `<div class="day-cell empty"></div>`;
+        for (let i = 0; i < startWd; i++) {
+          classicCells += `<div class="classic-cell"></div>`;
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dt = new Date(YEAR, m, d);
           const key = toKey(YEAR, m, d);
           const mm = getMyanmarInfo(dt);
-          if (!mmNamesInMonth.includes(mm.monthName)) mmNamesInMonth.push(mm.monthName);
+          if (!mmNames.includes(mm.monthName)) mmNames.push(mm.monthName);
           monthMmMap[m].add(mm.monthName);
 
-          const holiday = HOLIDAYS_BY_KEY[key] || '';
-          const noteObj = tasks[key];
-          const hasNote = !!(noteObj && noteObj.text && noteObj.text.trim());
+          const holiday = HOLIDAYS[key] || '';
+          const note = (tasks[key] && tasks[key].text) || '';
+          const rowClasses = [];
+          if (holiday) rowClasses.push('is-holiday');
+          else if (mm.isSabbath) rowClasses.push('is-sabbath');
+          if (key === todayKey) rowClasses.push('is-today');
 
-          const classes = ['day-cell'];
-          if (holiday) classes.push('holiday');
-          else if (mm.isSabbath) classes.push('sabbath');
-          if (key === todayKey) classes.push('is-today');
+          const dateLabel = `${d}-${m + 1}-${String(YEAR).slice(-2)}`;
+          const holidayLine = holiday ? `<span class="event-sub">${holiday}</span>` : '';
 
-          const eventText = holiday || (mm.isSabbath ? 'ဥပုသ်နေ့' : '');
+          rowsHtml += `
+            <tr class="${rowClasses.join(' ')}" data-key="${key}">
+              <td class="cell-eng">${dateLabel}</td>
+              <td class="cell-mm">${mm.label}${holidayLine}</td>
+              <td class="cell-day">${MM_WEEKDAYS_NUM[dt.getDay()]}</td>
+              <td class="cell-note">${note}</td>
+            </tr>
+          `;
 
-          cellsHtml += `
-            <div class="${classes.join(' ')}" data-key="${key}">
-              <div class="day-top">
-                <span class="eng-day">${d}</span>
-                <span class="mm-lunar">${mm.label.replace(/လ(ဆန်း|ပြည့်|ဆုတ်|ကွယ်).*$/, (x) => x.slice(1))}</span>
-                <span class="mm-weekday">${dt.getDay() + 1}</span>
-              </div>
-              <div class="day-event">${eventText}${hasNote ? ' • ' + noteObj.text : ''}</div>
-              ${hasNote ? '<span class="note-dot"></span>' : ''}
+          classicCells += `
+            <div class="classic-cell ${holiday ? 'holiday' : (mm.isSabbath ? 'sabbath' : '')} ${key === todayKey ? 'is-today' : ''}" data-key="${key}">
+              <div><strong>${d}</strong> <span style="float:right;font-size:0.66rem;">${mm.label}</span></div>
+              <div style="margin-top:3px;">${holiday || (mm.isSabbath ? 'ဥပုသ်' : '')}${note ? ' • ' + note : ''}</div>
             </div>
           `;
         }
 
-        card.innerHTML = `
-          <div class="month-header">
-            <span>${ENG_MONTHS[m]} ${YEAR}</span>
-            <span style="font-size:0.88rem;font-weight:500;">${mmNamesInMonth.join(' / ')}</span>
-          </div>
-          <div class="weekdays">${MM_WEEKDAYS_SHORT.map(w => `<div>${w}</div>`).join('')}</div>
-          <div class="days-grid">${cellsHtml}</div>
+        const mmHeader = mmNames.map(n => n.replace(/လ$/, '')).join('/');
+        const sec = document.createElement('section');
+        sec.className = 'ledger-month';
+        sec.id = `month-${m}`;
+        sec.innerHTML = `
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th class="col-eng">${ENG_SHORT[m]}</th>
+                <th class="col-mm">${mmHeader}</th>
+                <th class="col-day">နေ့</th>
+                <th class="col-note">လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
         `;
+        ledger.appendChild(sec);
 
-        grid.appendChild(card);
+        const cCard = document.createElement('section');
+        cCard.className = 'classic-card';
+        cCard.id = `classic-month-${m}`;
+        cCard.innerHTML = `
+          <div class="classic-head"><span>${ENG_MONTHS[m]} ${YEAR}</span><span>${mmNames.join(' / ')}</span></div>
+          <div class="classic-weekdays">${MM_WEEKDAYS_SHORT.map(w => `<div>${w}</div>`).join('')}</div>
+          <div class="classic-days">${classicCells}</div>
+        `;
+        classic.appendChild(cCard);
       }
 
-      renderMonthTabs();
-
-      grid.querySelectorAll('.day-cell[data-key]').forEach(el => {
+      document.querySelectorAll('[data-key]').forEach(el => {
         el.addEventListener('click', () => openDayModal(el.dataset.key));
       });
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter(e => e.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible[0]) {
-            setActiveTab(Number(visible[0].target.dataset.monthIndex));
-          }
-        },
-        { rootMargin: '-140px 0px -60% 0px', threshold: 0.05 }
-      );
-
-      document.querySelectorAll('.month-card').forEach(card => observer.observe(card));
+      renderTabs();
+      renderMapTable();
     }
 
-    function renderMonthTabs() {
-      const tabsEl = document.getElementById('monthTabs');
-      tabsEl.innerHTML = ENG_SHORT.map((shortName, m) => {
+    function renderTabs() {
+      const tabs = document.getElementById('monthTabs');
+      tabs.innerHTML = ENG_SHORT.map((s, m) => {
         const mmFull = Array.from(monthMmMap[m]).join(' / ');
-        return `<button class="month-tab" type="button" data-month="${m}">${shortName} (${mmFull})</button>`;
+        return `<button class="month-tab" type="button" data-m="${m}">${s} (${mmFull})</button>`;
       }).join('');
-
-      tabsEl.querySelectorAll('.month-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const m = Number(btn.dataset.month);
-          setActiveTab(m);
-          document.getElementById(`month-${m}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+      tabs.querySelectorAll('.month-tab').forEach(btn => {
+        btn.addEventListener('click', () => jumpMonth(Number(btn.dataset.m)));
       });
+    }
 
-      const now = new Date();
-      setActiveTab(now.getFullYear() === YEAR ? now.getMonth() : 0);
+    function jumpMonth(m) {
+      document.querySelectorAll('.month-tab').forEach((b, i) => b.classList.toggle('active', i === m));
+      const id = mode === 'classic' ? `classic-month-${m}` : `month-${m}`;
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function openDayModal(key) {
@@ -648,126 +699,87 @@
       const [y, m, d] = key.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       const mm = getMyanmarInfo(dt);
-      const holiday = HOLIDAYS_BY_KEY[key];
-
-      document.getElementById('dayModalTitle').textContent = `${ENG_MONTHS[m - 1]} ${d}, ${y} (${MM_WEEKDAYS_FULL[dt.getDay()]})`;
-      document.getElementById('dayModalMeta').textContent = `${mm.label}${holiday ? ' — ' + holiday : ''}`;
-      document.getElementById('dayNoteInput').value = (tasks[key] && tasks[key].text) || '';
+      const hol = HOLIDAYS[key];
+      document.getElementById('dayTitle').textContent = `${d}-${m}-${y} (${MM_WEEKDAYS_NUM[dt.getDay()]})`;
+      document.getElementById('dayMeta').textContent = `${mm.label}${hol ? ' — ' + hol : ''}`;
+      document.getElementById('dayInput').value = (tasks[key] && tasks[key].text) || '';
       document.getElementById('dayModal').classList.add('open');
     }
 
     function renderTasksModal() {
       const list = document.getElementById('tasksList');
       const keys = Object.keys(tasks).filter(k => tasks[k] && tasks[k].text && tasks[k].text.trim()).sort();
-
       if (!keys.length) {
-        list.innerHTML = '<p style="color:var(--muted);">ရေးမှတ်ထားသော လုပ်ဆောင်ရန် လုပ်ကိစ္စ မရှိသေးပါ။</p>';
+        list.innerHTML = '<p style="color:#6b7280;">လုပ်ဆောင်ရန် လုပ်ကိစ္စ မရှိသေးပါ။</p>';
         return;
       }
-
-      list.innerHTML = keys.map(k => {
-        const item = tasks[k];
-        return `
-          <div class="task-row ${item.done ? 'done' : ''}">
-            <div>
-              <strong style="font-size:0.85rem;color:var(--ruby-dark);">${k}</strong>
-              <div class="task-text">${item.text}</div>
-            </div>
-            <div class="task-actions">
-              <button onclick="toggleTaskDone('${k}')">${item.done ? 'ပြန်ဖွင့်' : 'ပြီးပြီ'}</button>
-              <button onclick="jumpToKey('${k}')">သွားရန်</button>
-              <button onclick="deleteTaskKey('${k}')">ဖျက်</button>
-            </div>
+      list.innerHTML = keys.map(k => `
+        <div class="task-row ${tasks[k].done ? 'done' : ''}">
+          <div><strong>${k}</strong><div class="task-text">${tasks[k].text}</div></div>
+          <div style="display:flex;gap:4px;">
+            <button class="close-btn" onclick="toggleDone('${k}')">${tasks[k].done ? 'ပြန်ဖွင့်' : 'ပြီးပြီ'}</button>
+            <button class="close-btn" onclick="delTask('${k}')">ဖျက်</button>
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
     }
 
-    window.toggleTaskDone = function(key) {
-      if (!tasks[key]) return;
-      tasks[key].done = !tasks[key].done;
-      saveTasks(tasks);
-      renderTasksModal();
-      renderCalendar();
-    };
+    window.toggleDone = k => { tasks[k].done = !tasks[k].done; saveTasks(tasks); renderTasksModal(); renderAll(); };
+    window.delTask = k => { delete tasks[k]; saveTasks(tasks); renderTasksModal(); renderAll(); };
 
-    window.deleteTaskKey = function(key) {
-      delete tasks[key];
-      saveTasks(tasks);
-      renderTasksModal();
-      renderCalendar();
-    };
-
-    window.jumpToKey = function(key) {
-      const mIdx = Number(key.split('-')[1]) - 1;
-      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-      setActiveTab(mIdx);
-      document.getElementById(`month-${mIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-
-    function renderMappingTable() {
-      const body = document.getElementById('mappingBody');
-      body.innerHTML = ENG_MONTHS.map((eng, m) => {
-        const mmList = Array.from(monthMmMap[m]).join(', ');
-        return `
-          <tr>
-            <td><strong>${eng}</strong></td>
-            <td>${mmList}</td>
-            <td><button onclick="jumpToKey('${YEAR}-${pad(m + 1)}-01')" style="border:1px solid var(--border);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">ကြည့်ရန်</button></td>
-          </tr>
-        `;
-      }).join('');
+    function renderMapTable() {
+      document.getElementById('mapBody').innerHTML = ENG_MONTHS.map((eng, m) => `
+        <tr>
+          <td><strong>${eng}</strong></td>
+          <td>${Array.from(monthMmMap[m]).join(', ')}</td>
+          <td><button class="close-btn" onclick="closeAllModals();jumpMonth(${m});">သွားရန်</button></td>
+        </tr>
+      `).join('');
     }
 
+    window.closeAllModals = () => document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      localStorage.setItem(MODE_KEY, mode);
+      document.body.classList.toggle('mode-classic', mode === 'classic');
+      document.getElementById('btnLedger').classList.toggle('active', mode === 'ledger');
+      document.getElementById('btnClassic').classList.toggle('active', mode === 'classic');
+    }
+
+    document.getElementById('btnLedger').addEventListener('click', () => setMode('ledger'));
+    document.getElementById('btnClassic').addEventListener('click', () => setMode('classic'));
     document.getElementById('todayBtn').addEventListener('click', () => {
       const now = new Date();
-      const targetIdx = now.getFullYear() === YEAR ? now.getMonth() : 0;
-      setActiveTab(targetIdx);
-      document.getElementById(`month-${targetIdx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      jumpMonth(now.getFullYear() === YEAR ? now.getMonth() : 0);
     });
-
-    document.getElementById('mappingBtn').addEventListener('click', () => {
-      renderMappingTable();
-      document.getElementById('mappingModal').classList.add('open');
-    });
-
-    document.getElementById('tasksBtn').addEventListener('click', () => {
-      renderTasksModal();
-      document.getElementById('tasksModal').classList.add('open');
-    });
+    document.getElementById('mapBtn').addEventListener('click', () => document.getElementById('mapModal').classList.add('open'));
+    document.getElementById('tasksBtn').addEventListener('click', () => { renderTasksModal(); document.getElementById('tasksModal').classList.add('open'); });
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('saveNoteBtn').addEventListener('click', () => {
       if (!activeKey) return;
-      const text = document.getElementById('dayNoteInput').value.trim();
+      const text = document.getElementById('dayInput').value.trim();
       if (text) tasks[activeKey] = { text, done: !!(tasks[activeKey] && tasks[activeKey].done) };
       else delete tasks[activeKey];
       saveTasks(tasks);
-      document.getElementById('dayModal').classList.remove('open');
-      renderCalendar();
+      closeAllModals();
+      renderAll();
     });
 
-    document.getElementById('deleteNoteBtn').addEventListener('click', () => {
+    document.getElementById('delNoteBtn').addEventListener('click', () => {
       if (!activeKey) return;
       delete tasks[activeKey];
       saveTasks(tasks);
-      document.getElementById('dayModal').classList.remove('open');
-      renderCalendar();
+      closeAllModals();
+      renderAll();
     });
 
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.close).classList.remove('open');
-      });
-    });
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeAllModals()));
+    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) closeAllModals(); }));
 
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) backdrop.classList.remove('open');
-      });
-    });
-
-    renderTodayBanner();
-    renderCalendar();
+    setMode(mode);
+    renderAll();
     updateTaskCount();
   </script>
 </body>
