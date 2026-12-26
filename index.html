@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ပြက္ခဒိန် — ၂၀၂၇ | ၁၃၈၈ - ၁၃၈၉</title>
   <meta name="theme-color" content="#6b111a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./images/sytn-logo-n.png" />
   <style>
     :root {
       --ruby-dark: #6b111a;
@@ -420,12 +422,15 @@
         <button id="btnLedger" class="view-btn active" type="button">စိန်ရတနာပုံစံ</button>
         <button id="btnClassic" class="view-btn" type="button">ရိုးရာပုံစံ</button>
       </div>
+      <button id="installAppBtn" class="ctrl-btn" type="button" style="display:none;background:#fef3c7;color:#6b111a;">App ထည့်သွင်းရန်</button>
+      <button id="exportBtn" class="ctrl-btn" type="button">Backup</button>
+      <button id="importBtn" class="ctrl-btn" type="button">Restore</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none;" />
       <button id="todayBtn" class="ctrl-btn" type="button">ယနေ့ (<span id="todayLabel"></span>)</button>
       <button id="mapBtn" class="ctrl-btn" type="button">၁၂ လ တွဲကြည့်</button>
       <button id="tasksBtn" class="ctrl-btn" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
       <button id="printBtn" class="ctrl-btn" type="button">ပရင့်ထုတ်ရန်</button>
     </div>
-  </div>
 
   <div class="sheet-wrap">
     <div class="sheet">
@@ -782,5 +787,97 @@
     renderAll();
     updateTaskCount();
   </script>
+  <div id="iosInstallModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>iPhone / iPad တွင် App ထည့်သွင်းနည်း</h3>
+      <button class="close-btn" type="button" onclick="document.getElementById('iosInstallModal').classList.remove('open')">ပိတ်ရန်</button>
+    </div>
+    <ol style="line-height:1.8;padding-left:20px;margin:8px 0;">
+      <li>Safari အောက်ခြေရှိ <strong>Share (မျှဝေရန်)</strong> အိုင်ကွန်ကို နှိပ်ပါ။</li>
+      <li>အောက်သို့ ဆွဲချပြီး <strong>Add to Home Screen</strong> ကို ရွေးပါ။</li>
+      <li>ညာဘက်အပေါ်ထောင့်ရှိ <strong>Add</strong> ကို နှိပ်လိုက်ပါက Offline App အဖြစ် အသုံးပြုနိုင်ပါပြီ။</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  // Service Worker မှတ်ပုံတင်ခြင်း
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // Install Prompt စီမံခြင်း
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installAppBtn');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (!isStandalone) {
+    if (isIos) {
+      installBtn.style.display = 'inline-block';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') installBtn.style.display = 'none';
+        deferredPrompt = null;
+      } else if (isIos) {
+        document.getElementById('iosInstallModal').classList.add('open');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+  }
+
+  // Backup (Export JSON)
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const data = localStorage.getItem('sytn_2027_cal_tasks_v1') || '{}';
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sytn-2027-notes-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Restore (Import JSON)
+  const importFile = document.getElementById('importFile');
+  document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+  importFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
+        localStorage.setItem('sytn_2027_cal_tasks_v1', JSON.stringify(parsed));
+        if (typeof tasks !== 'undefined') tasks = parsed;
+        if (typeof updateTaskCount === 'function') updateTaskCount();
+        if (typeof renderAll === 'function') renderAll();
+        alert('မှတ်စုများ ပြန်ထည့်ပြီးပါပြီ။');
+      } catch {
+        alert('JSON ဖိုင်ပုံစံ မမှန်ပါ။');
+      }
+      importFile.value = '';
+    };
+    reader.readAsText(file);
+  });
+</script>
 </body>
 </html>
