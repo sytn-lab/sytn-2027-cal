@@ -1,883 +1,1180 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ပြက္ခဒိန် — ၂၀၂၇ | ၁၃၈၈ - ၁၃၈၉</title>
-  <meta name="theme-color" content="#6b111a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./images/sytn-logo-n.png" />
-  <style>
-    :root {
-      --ruby-dark: #6b111a;
-      --ruby: #b91c1c;
-      --pink-soft: #fde8e8;
-      --gold-dark: #7c5200;
-      --gold-soft: #fef3c7;
-      --bg: #ece8e6;
-      --paper: #ffffff;
-      --border: #4a4a4a;
-      --border-soft: #9ca3af;
-      --text: #111827;
-      --muted: #4b5563;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#5c161d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="စိန်ရတနာ ၂၀၂၇">
+    <meta name="description" content="စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် ပြက္ခဒိန် ၂၀၂၇ (၁၃၈၈-၁၃၈၉)">
+    <title>စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် - ပြက္ခဒိန် ၂၀၂၇ (၁၃၈၈-၁၃၈၉)</title>
 
-    * { box-sizing: border-box; }
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./images/sytn-logo-n.png">
+    <link rel="apple-touch-icon" href="./images/sytn-logo-n.png">
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    /* Top bar (screen only) */
-    .top-controls {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--ruby-dark);
-      color: #fff;
-      padding: 8px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    }
+    <!-- Burmese Unicode Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
 
-    .month-tabs {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      flex: 1;
-      min-width: 220px;
-      padding-bottom: 2px;
-    }
+    <style>
+        :root {
+            --bg-parchment: #fbf7ef;
+            --card-cream: #fffdf9;
+            --maroon-deep: #5c161d;
+            --maroon-rich: #7a1f28;
+            --gold-royal: #b8860b;
+            --gold-bright: #d4af37;
+            --gold-pale: #f5ebd6;
+            --ink-charcoal: #262220;
+        }
 
-    .month-tab {
-      flex: 0 0 auto;
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            background-color: var(--bg-parchment);
+            color: var(--ink-charcoal);
+            background-image: radial-gradient(rgba(184, 134, 11, 0.08) 1px, transparent 0);
+            background-size: 20px 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .month-tab.active, .month-tab:hover {
-      background: #fef3c7;
-      color: var(--ruby-dark);
-    }
+        /* Traditional Myanmar Kanote Ornamental Divider in Royal Gold & Maroon */
+        .kanote-divider {
+            height: 18px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Cpath d='M20 2 C15.5 2, 13 6.5, 13 10 C13 13.5, 16.5 16, 20 16 C23.5 16, 27 13.5, 27 10 C27 6.5, 24.5 2, 20 2 Z M20 5.5 C21.8 5.5, 23.5 7, 23.5 9.5 C23.5 12, 21.8 13, 20 13 C18.2 13, 16.5 12, 16.5 9.5 C16.5 7, 18.2 5.5, 20 5.5 Z' fill='none' stroke='%23996515' stroke-width='1.3'/%3E%3Cpath d='M0 15 Q10 6 13 13 M40 15 Q30 6 27 13' fill='none' stroke='%237a1f28' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='9.5' r='1.7' fill='%237a1f28'/%3E%3Ccircle cx='5' cy='12' r='1.3' fill='%23b8860b'/%3E%3Ccircle cx='35' cy='12' r='1.3' fill='%23b8860b'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
 
-    .ctrl-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+        /* Pill Box Styles with Distinct Color Contrast */
+        .pill-header {
+            background: linear-gradient(135deg, #6b111a 0%, #4c0910 100%);
+            border: 1.3px solid #eab308;
+            color: #fef9c3;
+            box-shadow: 0 2px 5px rgba(76, 9, 16, 0.25);
+        }
 
-    .view-switch {
-      display: inline-flex;
-      background: rgba(255,255,255,0.15);
-      border-radius: 7px;
-      padding: 2px;
-      gap: 2px;
-    }
+        .pill-regular {
+            background-color: #fffdf9;
+            border: 1.1px solid #d6c39c;
+            color: #2b2520;
+        }
 
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: #fff;
-      padding: 5px 9px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
+        /* Sabbath / Uposatha Day Styling */
+        .pill-sabbath {
+            background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+            border: 1.2px solid #fde047;
+            color: #fffbeb;
+        }
 
-    .view-btn.active {
-      background: #fef3c7;
-      color: var(--ruby-dark);
-    }
+        /* Public Holiday Styling */
+        .pill-holiday {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            border: 1.3px solid #fecdd3;
+            color: #ffffff;
+        }
 
-    .ctrl-btn {
-      border: none;
-      border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: #fff;
-      color: var(--ruby-dark);
-      white-space: nowrap;
-    }
+        /* Weekend (Sat/Sun) subtle warm tint */
+        .pill-weekend {
+            background-color: #f4efe6;
+            border: 1.1px solid #c5b496;
+            color: #3f362c;
+        }
 
-    .sheet-wrap {
-      max-width: 1180px;
-      margin: 14px auto 48px;
-      padding: 0 10px;
-    }
+        /* Card Row Subtle Tints */
+        .row-holiday {
+            background-color: #fff1f2;
+            border-color: #fecdd3;
+        }
 
-    .sheet {
-      background: var(--paper);
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 16px 18px 24px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
-    }
+        .row-sabbath {
+            background-color: #fffbeb;
+            border-color: #fde68a;
+        }
 
-    /* Ledger header matching 647.jpg */
-    .ledger-banner {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--ruby-dark);
-    }
+        .row-regular {
+            background-color: #fffdf9;
+            border-color: #e3d2b0;
+        }
 
-    .ledger-logo {
-      width: 116px;
-      height: 76px;
-      object-fit: contain;
-    }
+        /* Horizontal Swipe Carousel / Scroll-Snap Container */
+        .swipe-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .swipe-track::-webkit-scrollbar {
+            display: none;
+        }
 
-    .ledger-school {
-      text-align: center;
-    }
+        /* Mobile: 1 Month per full page width */
+        .month-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            scroll-snap-align: start;
+        }
 
-    .ledger-school h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: #111827;
-      line-height: 1.25;
-    }
+        /* Desktop / Large Screen (>= 900px): Automatically 2 Columns Side-by-Side */
+        @media (min-width: 900px) {
+            .month-slide {
+                flex: 0 0 50%;
+                width: 50%;
+            }
+            .month-slide:not(:last-child) {
+                border-right: 1.5px solid #c9ad78;
+            }
+        }
 
-    .ledger-school p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .ledger-title-box {
-      text-align: center;
-    }
-
-    .ledger-title-main {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--ruby-dark);
-      line-height: 1.05;
-      letter-spacing: 1px;
-    }
-
-    .ledger-year-row {
-      margin-top: 5px;
-      display: flex;
-      gap: 4px;
-      justify-content: center;
-    }
-
-    .ledger-year-pill {
-      background: var(--ruby-dark);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 4px;
-    }
-
-    .ornament-strip {
-      height: 14px;
-      margin: 6px 0 12px;
-      background: repeating-radial-gradient(circle at 7px 12px, transparent 0 4px, var(--ruby-dark) 4px 5.2px, transparent 5.2px 14px);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    /* Two-column ledger months */
-    .ledger-months-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .ledger-month {
-      scroll-margin-top: 90px;
-    }
-
-    .ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 0.8rem;
-    }
-
-    .ledger-table th {
-      background: #4b5563;
-      color: #fff;
-      border: 1px solid #374151;
-      padding: 6px 4px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .ledger-table th.col-eng { width: 17%; }
-    .ledger-table th.col-mm  { width: 29%; }
-    .ledger-table th.col-day { width: 14%; }
-    .ledger-table th.col-note { width: 40%; }
-
-    .ledger-table td {
-      border: 1px solid #9ca3af;
-      padding: 4px 5px;
-      vertical-align: middle;
-      cursor: pointer;
-    }
-
-    .cell-eng {
-      text-align: center;
-      font-weight: 700;
-      white-space: nowrap;
-      font-size: 0.74rem;
-    }
-
-    .cell-mm {
-      text-align: center;
-      font-size: 0.74rem;
-      line-height: 1.25;
-    }
-
-    .cell-day {
-      text-align: center;
-      font-size: 0.72rem;
-      white-space: nowrap;
-    }
-
-    .cell-note {
-      font-size: 0.74rem;
-      color: #1f2937;
-      border-bottom: 1px dotted #6b7280 !important;
-      position: relative;
-    }
-
-    .ledger-table tr.is-holiday td {
-      background: var(--pink-soft);
-      color: var(--ruby);
-      font-weight: 700;
-    }
-
-    .ledger-table tr.is-sabbath td {
-      background: var(--gold-soft);
-      color: var(--gold-dark);
-      font-weight: 700;
-    }
-
-    .ledger-table tr.is-today td {
-      outline: 2px solid var(--ruby-dark);
-      outline-offset: -2px;
-    }
-
-    .event-sub {
-      display: block;
-      font-size: 0.69rem;
-      margin-top: 2px;
-    }
-
-    /* Classic grid mode */
-    body.mode-classic .ledger-banner,
-    body.mode-classic .ornament-strip,
-    body.mode-classic .ledger-months-grid {
-      display: none;
-    }
-
-    .classic-grid {
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    body.mode-classic .classic-grid {
-      display: grid;
-    }
-
-    .classic-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-      scroll-margin-top: 90px;
-    }
-
-    .classic-head {
-      background: #1f3a5f;
-      color: #fff;
-      padding: 9px 12px;
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-    }
-
-    .classic-weekdays, .classic-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-
-    .classic-weekdays div {
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 2px;
-      background: #e2e8f0;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 1px solid #cbd5e1;
-    }
-
-    .classic-cell {
-      min-height: 70px;
-      padding: 5px;
-      border-right: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
-      cursor: pointer;
-      font-size: 0.72rem;
-    }
-
-    .classic-cell.holiday { background: #ffebee; color: #b91c1c; font-weight: 700; }
-    .classic-cell.sabbath { background: #fff8e1; color: #7c5200; font-weight: 700; }
-    .classic-cell.is-today { outline: 2px solid #1f3a5f; outline-offset: -2px; }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 640px;
-      max-height: 85vh;
-      overflow-y: auto;
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-    .modal-head h3 { margin: 0; color: var(--ruby-dark); font-size: 1rem; }
-    .close-btn { border: none; background: #f3f4f6; padding: 6px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; }
-    .task-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
-    .task-row.done .task-text { text-decoration: line-through; color: #6b7280; }
-    table.map-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    table.map-tbl th, table.map-tbl td { border: 1px solid #d1d5db; padding: 7px 9px; }
-    table.map-tbl th { background: var(--ruby-dark); color: #fff; }
-
-    @media (max-width: 860px) {
-      .ledger-banner { grid-template-columns: 1fr; text-align: center; }
-      .ledger-logo { margin: 0 auto; }
-      .ledger-months-grid, .classic-grid { grid-template-columns: 1fr; }
-    }
-
-    @media print {
-      .top-controls, .modal-backdrop { display: none !important; }
-      body { background: #fff; }
-      .sheet-wrap { margin: 0; padding: 0; max-width: 100%; }
-      .sheet { border: none; box-shadow: none; padding: 0; }
-      .ledger-table tr { break-inside: avoid; page-break-inside: avoid; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    }
-  </style>
+        /* Print Styling */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .calendar-sheet {
+                box-shadow: none !important;
+                border: 1px solid #999 !important;
+                max-width: 100% !important;
+                padding: 10px !important;
+            }
+            .swipe-track {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                overflow: visible !important;
+                gap: 14px !important;
+            }
+            .month-slide {
+                width: 100% !important;
+                border-right: none !important;
+                page-break-inside: avoid;
+            }
+            .pill-header, .pill-sabbath, .pill-holiday, .pill-weekend {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
 </head>
-<body>
-  <div class="top-controls">
-    <div id="monthTabs" class="month-tabs"></div>
-    <div class="ctrl-btns">
-      <div class="view-switch">
-        <button id="btnLedger" class="view-btn active" type="button">စိန်ရတနာပုံစံ</button>
-        <button id="btnClassic" class="view-btn" type="button">ရိုးရာပုံစံ</button>
-      </div>
-      <button id="installAppBtn" class="ctrl-btn" type="button" style="display:none;background:#fef3c7;color:#6b111a;">App ထည့်သွင်းရန်</button>
-      <button id="exportBtn" class="ctrl-btn" type="button">Backup</button>
-      <button id="importBtn" class="ctrl-btn" type="button">Restore</button>
-      <input id="importFile" type="file" accept="application/json" style="display:none;" />
-      <button id="todayBtn" class="ctrl-btn" type="button">ယနေ့ (<span id="todayLabel"></span>)</button>
-      <button id="mapBtn" class="ctrl-btn" type="button">၁၂ လ တွဲကြည့်</button>
-      <button id="tasksBtn" class="ctrl-btn" type="button">လုပ်ကိစ္စများ (<span id="taskCount">0</span>)</button>
-      <button id="printBtn" class="ctrl-btn" type="button">ပရင့်ထုတ်ရန်</button>
-    </div>
+<body class="min-h-screen pb-10">
 
-  <div class="sheet-wrap">
-    <div class="sheet">
-      <div class="ledger-banner">
-        <img
-          class="ledger-logo"
-          src="./images/sytn-logo-n.png"
-          alt="စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် တံဆိပ်"
-          onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/sytn-logo-n.png';"
-        />
-        <div class="ledger-school">
-          <h1>စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက်</h1>
-          <p>မြို့မကျောင်းလမ်း၊ ဒဂုံမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</p>
-        </div>
-        <div class="ledger-title-box">
-          <div class="ledger-title-main">ပြက္ခဒိန်</div>
-          <div class="ledger-year-row">
-            <span class="ledger-year-pill">၂၀၂၇</span>
-            <span class="ledger-year-pill">၁၃၈၈ - ၁၃၈၉</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="ornament-strip"></div>
-
-      <div id="ledgerGrid" class="ledger-months-grid"></div>
-      <div id="classicGrid" class="classic-grid"></div>
-    </div>
-  </div>
-
-  <!-- Day Note Modal -->
-  <div id="dayModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="dayTitle">နေ့ရက် မှတ်စု</h3>
-        <button class="close-btn" data-close="dayModal">ပိတ်ရန်</button>
-      </div>
-      <p id="dayMeta" style="margin:0 0 8px;color:#4b5563;font-size:0.9rem;"></p>
-      <textarea id="dayInput" rows="4" placeholder="လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ သို့မဟုတ် မှတ်စု ရေးပါ..." style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"></textarea>
-      <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end;">
-        <button id="delNoteBtn" class="close-btn" type="button">ဖျက်ရန်</button>
-        <button id="saveNoteBtn" type="button" style="background:var(--ruby-dark);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;">သိမ်းဆည်းရန်</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tasks Modal -->
-  <div id="tasksModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>ရေးမှတ်ထားသော လုပ်ဆောင်ရန် လုပ်ကိစ္စများ</h3>
-        <button class="close-btn" data-close="tasksModal">ပိတ်ရန်</button>
-      </div>
-      <div id="tasksList"></div>
-    </div>
-  </div>
-
-  <!-- 12 Months Lookup Modal -->
-  <div id="mapModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>အင်္ဂလိပ် ↔ မြန်မာ ၁၂ လ တွဲကြည့်ရန်</h3>
-        <button class="close-btn" data-close="mapModal">ပိတ်ရန်</button>
-      </div>
-      <table class="map-tbl">
-        <thead>
-          <tr>
-            <th>အင်္ဂလိပ်လ</th>
-            <th>သက်ဆိုင်ရာ မြန်မာလများ (၂၀၂၇)</th>
-            <th>သွားရန်</th>
-          </tr>
-        </thead>
-        <tbody id="mapBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <script>
-    const YEAR = 2027;
-    const STORAGE_KEY = 'sytn_2027_cal_tasks_v1';
-    const MODE_KEY = 'sytn_2027_cal_mode_v1';
-
-    const ENG_MONTHS = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    const ENG_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const MM_WEEKDAYS_SHORT = ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'];
-    const MM_WEEKDAYS_NUM = ['၁ တနင်္ဂနွေ', '၂ တနင်္လာ', '၃ အင်္ဂါ', '၄ ဗုဒ္ဓဟူး', '၅ ကြာသပတေး', '၆ သောကြာ', '၇ စနေ'];
-
-    const MM_MONTHS = [
-      { name: 'တန်ခူးလ', len: 29 },
-      { name: 'ကဆုန်လ', len: 30 },
-      { name: 'နယုန်လ', len: 29 },
-      { name: 'ဝါဆိုလ', len: 30 },
-      { name: 'ဝါခေါင်လ', len: 29 },
-      { name: 'တော်သလင်းလ', len: 30 },
-      { name: 'သီတင်းကျွတ်လ', len: 29 },
-      { name: 'တန်ဆောင်မုန်းလ', len: 30 },
-      { name: 'နတ်တော်လ', len: 29 },
-      { name: 'ပြာသိုလ', len: 30 },
-      { name: 'တပို့တွဲလ', len: 29 },
-      { name: 'တပေါင်းလ', len: 30 }
-    ];
-
-    const HOLIDAYS = {
-      '2027-01-01': 'နှစ်သစ်ကူးနေ့',
-      '2027-01-04': 'လွတ်လပ်ရေးနေ့',
-      '2027-02-12': 'ပြည်ထောင်စုနေ့',
-      '2027-03-02': 'တောင်သူလယ်သမားနေ့',
-      '2027-03-27': 'တပ်မတော်နေ့',
-      '2027-05-01': 'အလုပ်သမားနေ့',
-      '2027-07-19': 'အာဇာနည်နေ့',
-      '2027-12-25': 'ခရစ္စမတ်နေ့'
-    };
-
-    const ANCHOR = new Date(Date.UTC(2027, 0, 1));
-    const ANCHOR_MM_IDX = 8;
-    const ANCHOR_MM_DAY = 23;
-
-    function getMyanmarInfo(dateObj) {
-      const utc = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
-      const diff = Math.round((utc - ANCHOR) / 86400000);
-      let mIdx = ANCHOR_MM_IDX;
-      let d = ANCHOR_MM_DAY + diff;
-      while (d > MM_MONTHS[mIdx].len) { d -= MM_MONTHS[mIdx].len; mIdx = (mIdx + 1) % 12; }
-      while (d < 1) { mIdx = (mIdx - 1 + 12) % 12; d += MM_MONTHS[mIdx].len; }
-      const mObj = MM_MONTHS[mIdx];
-      let label = '';
-      let isSabbath = false;
-      if (d <= 14) { label = `${mObj.name}ဆန်း ${d}`; if (d === 8) isSabbath = true; }
-      else if (d === 15) { label = `${mObj.name}ပြည့်`; isSabbath = true; }
-      else if (d < mObj.len) { const w = d - 15; label = `${mObj.name}ဆုတ် ${w}`; if (w === 8) isSabbath = true; }
-      else { label = `${mObj.name.replace(/လ$/, '')}လကွယ်`; isSabbath = true; }
-      return { monthName: mObj.name, label, isSabbath };
-    }
-
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function toKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
-
-    function loadTasks() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
-    }
-    function saveTasks(obj) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
-      updateTaskCount();
-    }
-
-    let tasks = loadTasks();
-    let activeKey = null;
-    let mode = localStorage.getItem(MODE_KEY) === 'classic' ? 'classic' : 'ledger';
-    const monthMmMap = Array.from({ length: 12 }, () => new Set());
-
-    function updateTaskCount() {
-      document.getElementById('taskCount').textContent =
-        Object.values(tasks).filter(t => t && t.text && t.text.trim()).length;
-    }
-
-    function renderAll() {
-      const ledger = document.getElementById('ledgerGrid');
-      const classic = document.getElementById('classicGrid');
-      ledger.innerHTML = '';
-      classic.innerHTML = '';
-
-      const now = new Date();
-      const todayKey = toKey(now.getFullYear(), now.getMonth(), now.getDate());
-      document.getElementById('todayLabel').textContent = `${now.getDate()}-${now.getMonth() + 1}-${now.getFullYear()}`;
-
-      for (let m = 0; m < 12; m++) {
-        const daysInMonth = new Date(YEAR, m + 1, 0).getDate();
-        const startWd = new Date(YEAR, m, 1).getDay();
-        const mmNames = [];
-        let rowsHtml = '';
-        let classicCells = '';
-
-        for (let i = 0; i < startWd; i++) {
-          classicCells += `<div class="classic-cell"></div>`;
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dt = new Date(YEAR, m, d);
-          const key = toKey(YEAR, m, d);
-          const mm = getMyanmarInfo(dt);
-          if (!mmNames.includes(mm.monthName)) mmNames.push(mm.monthName);
-          monthMmMap[m].add(mm.monthName);
-
-          const holiday = HOLIDAYS[key] || '';
-          const note = (tasks[key] && tasks[key].text) || '';
-          const rowClasses = [];
-          if (holiday) rowClasses.push('is-holiday');
-          else if (mm.isSabbath) rowClasses.push('is-sabbath');
-          if (key === todayKey) rowClasses.push('is-today');
-
-          const dateLabel = `${d}-${m + 1}-${String(YEAR).slice(-2)}`;
-          const holidayLine = holiday ? `<span class="event-sub">${holiday}</span>` : '';
-
-          rowsHtml += `
-            <tr class="${rowClasses.join(' ')}" data-key="${key}">
-              <td class="cell-eng">${dateLabel}</td>
-              <td class="cell-mm">${mm.label}${holidayLine}</td>
-              <td class="cell-day">${MM_WEEKDAYS_NUM[dt.getDay()]}</td>
-              <td class="cell-note">${note}</td>
-            </tr>
-          `;
-
-          classicCells += `
-            <div class="classic-cell ${holiday ? 'holiday' : (mm.isSabbath ? 'sabbath' : '')} ${key === todayKey ? 'is-today' : ''}" data-key="${key}">
-              <div><strong>${d}</strong> <span style="float:right;font-size:0.66rem;">${mm.label}</span></div>
-              <div style="margin-top:3px;">${holiday || (mm.isSabbath ? 'ဥပုသ်' : '')}${note ? ' • ' + note : ''}</div>
+    <!-- Sticky App Top Navigation & Controls Bar (Hidden on Print) -->
+    <nav class="no-print sticky top-0 z-40 bg-[#5c161d]/95 backdrop-blur-md text-[#fdf6e7] border-b-2 border-[#d4af37] shadow-md px-3 py-2.5 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            
+            <!-- App Brand Mini Badge & Offline Status -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-white border border-[#d4af37] flex items-center justify-center shadow-inner overflow-hidden p-0.5">
+                    <img
+                        src="./images/sytn-logo-n.png"
+                        alt="စိန်ရတနာ"
+                        class="w-full h-full object-contain"
+                        onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/sytn-logo-n.png';"
+                    />
+                </div>
+                <div>
+                    <div class="text-xs sm:text-sm font-bold text-[#f7df94] leading-tight">စိန်ရတနာ ပြက္ခဒိန် App</div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-amber-200/90">
+                        <span id="offlineDot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                        <span id="offlineText">Offline အသုံးပြုနိုင်သည်</span>
+                    </div>
+                </div>
             </div>
-          `;
+
+            <!-- Month Quick-Jump Tabs + Prev/Next Swipe Arrows -->
+            <div class="flex items-center gap-1 bg-[#420e13] p-1 rounded-xl border border-[#d4af37]/40 max-w-full overflow-x-auto">
+                <button onclick="navigateMonth(-1)" aria-label="ယခင်လ" class="p-1.5 rounded-lg hover:bg-[#7a1f28] text-[#f7df94] transition active:scale-95 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <div id="monthTabsBar" class="flex items-center gap-1"></div>
+                <button onclick="navigateMonth(1)" aria-label="နောက်လ" class="p-1.5 rounded-lg hover:bg-[#7a1f28] text-[#f7df94] transition active:scale-95 shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <!-- Action Buttons: Install App, Backup, Restore & Print -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button id="installAppBtn" onclick="triggerInstallFlow()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-[#2b090c] hover:brightness-105 shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    <span>App ထည့်သွင်းရန်</span>
+                </button>
+                <button id="exportBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#7a1f28] hover:bg-[#8f242f] border border-[#d4af37]/50 text-[#fdf6e7] transition">
+                    Backup
+                </button>
+                <button id="importBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#7a1f28] hover:bg-[#8f242f] border border-[#d4af37]/50 text-[#fdf6e7] transition">
+                    Restore
+                </button>
+                <input id="importFile" type="file" accept="application/json" class="hidden" />
+                <button onclick="window.print()" aria-label="ပရင့်ထုတ်ရန်" class="p-1.5 sm:px-3 sm:py-1.5 rounded-xl text-xs font-semibold bg-[#7a1f28] hover:bg-[#8f242f] border border-[#d4af37]/50 text-[#fdf6e7] transition flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span class="hidden sm:inline">ပရင့်</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Calendar Sheet Wrapper -->
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-3 sm:pt-5">
+        
+        <!-- Filter & Search Sub-bar (No Print) -->
+        <div class="no-print mb-3 bg-[#fffdf9] border border-[#d6c39c] rounded-2xl p-2.5 sm:p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div class="relative w-full sm:w-72">
+                <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ရက်စွဲ၊ ဥပုသ်နေ့ သို့မဟုတ် မှတ်စုရှာရန်..." 
+                    class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-[#fbf7ef] border border-[#d6c39c] rounded-xl focus:outline-none focus:border-[#7a1f28]">
+                <svg class="w-4 h-4 text-[#996515] absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-1.5 w-full sm:w-auto">
+                <button onclick="setDayFilter('all')" id="filter-all" class="day-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#5c161d] text-[#fdf6e7] transition">
+                    ရက်အားလုံး
+                </button>
+                <button onclick="setDayFilter('special')" id="filter-special" class="day-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#fbf7ef] border border-[#d6c39c] text-[#5c161d] hover:bg-[#f5ebd6] transition">
+                    ဥပုသ်နှင့် ပိတ်ရက်များ
+                </button>
+                <button onclick="setDayFilter('notes')" id="filter-notes" class="day-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#fbf7ef] border border-[#d6c39c] text-[#5c161d] hover:bg-[#f5ebd6] transition">
+                    မှတ်စုရှိသောရက်
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Printed-Style Calendar Card -->
+        <main class="calendar-sheet bg-[#fffdf9] border-2 border-[#b8860b] rounded-2xl shadow-xl overflow-hidden p-3 sm:p-6 lg:p-7">
+            
+            <!-- Top Kanote Border Strip -->
+            <div class="kanote-divider mb-3"></div>
+
+            <!-- Monastery Header Section -->
+            <header class="flex flex-col lg:flex-row items-center justify-between gap-4 pb-3">
+                
+                <!-- Left: Exact Original Monastery Emblem + Name & Address -->
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-5">
+                    <div class="w-44 h-28 sm:w-52 sm:h-32 flex-shrink-0 flex items-center justify-center bg-white rounded-xl p-1">
+                        <img
+                            src="./images/sytn-logo-n.png"
+                            alt="စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက် တံဆိပ်"
+                            class="w-full h-full object-contain mix-blend-multiply contrast-125 brightness-105 select-none"
+                            onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sytn-lab/sytn-2027-cal/main/images/sytn-logo-n.png';"
+                        />
+                    </div>
+
+                    <!-- Monastery Title & Address -->
+                    <div>
+                        <h1 class="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#5c161d] tracking-tight leading-snug">
+                            စိန်ရတနာ ဓမ္မာစရိယ စာသင်တိုက်
+                        </h1>
+                        <p class="text-xs sm:text-sm lg:text-base font-semibold text-[#6e5638] mt-1">
+                            မြို့မကျောင်းလမ်း၊ ဒဂုံမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး။
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Calendar Title & Year Badges (၂၀၂၇ | ၁၃၈၈ - ၁၃၈၉) -->
+                <div class="flex flex-col items-center lg:items-end justify-center gap-2.5">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-[#5c161d] tracking-wide leading-none" style="text-shadow: 1px 1px 0px #e8d3a3;">
+                        ပြက္ခဒိန်
+                    </div>
+                    <div class="inline-flex items-stretch rounded-xl overflow-hidden border-2 border-[#d4af37] shadow-sm">
+                        <span class="bg-[#5c161d] text-[#f7df94] font-extrabold text-sm sm:text-base px-4 py-1 tracking-wider">
+                            ၂၀၂၇
+                        </span>
+                        <span class="w-[1.5px] bg-[#d4af37]"></span>
+                        <span class="bg-[#7a1f28] text-[#fff8eb] font-bold text-sm sm:text-base px-4 py-1">
+                            ၁၃၈၈ - ၁၃၈၉
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Ornamental Kanote Separator -->
+            <div class="kanote-divider my-2"></div>
+            <div class="border-b-2 border-[#7a1f28] mb-3"></div>
+
+            <!-- Swipe Hint & Note Save Indicator -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e5638] bg-[#fbf3e0] border border-[#e6cfa3] px-3.5 py-2 rounded-xl mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#7a1f28] animate-pulse"></span>
+                    <span>
+                        <strong class="text-[#5c161d]">အသုံးပြုပုံ:</strong> ဖုန်းဖြင့် <strong>ဘေးတိုက်ဆွဲ (Swipe)</strong> ၍ တစ်လချင်းစီ ကြည့်နိုင်ပြီး အောက်မျဉ်းကြောင်းပေါ်တွင် မှတ်စုရေးသားနိုင်ပါသည်။
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="saveStatus" class="text-emerald-700 font-bold opacity-0 transition-opacity duration-300">
+                        ✓ သိမ်းဆည်းပြီး
+                    </span>
+                    <button onclick="openClearModal()" class="text-[#8c232d] hover:underline font-semibold">
+                        မှတ်စုဖျက်ရန်
+                    </button>
+                </div>
+            </div>
+
+            <!-- Swipeable Month Container (1 Col on Mobile, Automatic 2 Cols on Desktop >= 900px) -->
+            <div id="swipeTrack" class="swipe-track rounded-xl"></div>
+
+            <!-- Pagination Dots for Swipe View (No Print) -->
+            <div id="dotsBar" class="no-print flex flex-wrap items-center justify-center gap-1.5 mt-4"></div>
+
+            <!-- Bottom Ornamental Border -->
+            <div class="border-t-2 border-[#7a1f28] mt-4 pt-2">
+                <div class="kanote-divider"></div>
+            </div>
+
+            <!-- Legend Footer -->
+            <footer class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5c4932]">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-4 h-3 rounded bg-[#6b111a] inline-block border border-[#eab308]"></span>
+                        <span>လခေါင်းစီး</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-4 h-3 rounded bg-[#b91c1c] inline-block border border-[#fecdd3]"></span>
+                        <span>ရုံးပိတ်ရက်နှင့် အထူးနေ့များ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-4 h-3 rounded bg-[#b45309] inline-block border border-[#fde047]"></span>
+                        <span>ဥပုသ်နေ့များ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-4 h-3 rounded bg-[#f4efe6] inline-block border border-[#c5b496]"></span>
+                        <span>စနေ၊ တနင်္ဂနွေ</span>
+                    </div>
+                </div>
+                <div class="font-semibold text-[#6b111a]">
+                    ၂၀၂၇ ခုနှစ် (ဇန်နဝါရီ မှ ဒီဇင်ဘာလ အထိ - ၁၂ လစာ အပြည့်အစုံ)
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- PWA Install Guide Modal (Android & iOS Instructions) -->
+    <div id="installModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-[#fffdf9] border-2 border-[#d4af37] rounded-2xl max-w-md w-full p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#e6cfa3] pb-3 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#5c161d] border border-[#d4af37] flex items-center justify-center text-[#f7df94] font-bold">
+                        App
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#5c161d]">ဖုန်း App အဖြစ် ထည့်သွင်းနည်း</h3>
+                        <p class="text-[11px] text-[#6e5638]">အင်တာနက်မရှိချိန်တွင်လည်း အသုံးပြုနိုင်ပါသည်</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm text-[#2b2520]">
+                <div class="bg-[#fbf3e0] p-3 rounded-xl border border-[#e6cfa3]">
+                    <div class="font-bold text-[#5c161d] mb-1">📱 Android ဖုန်းများအတွက် (Chrome Browser)</div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs">
+                        <li>ညာဘက်အပေါ်ထောင့်ရှိ <strong>အစက် (၃) စက် (⋮)</strong> ကို နှိပ်ပါ။</li>
+                        <li><strong>"Add to Home screen"</strong> သို့မဟုတ် <strong>"Install app"</strong> ကို ရွေးပါ။</li>
+                        <li><strong>"Install / Add"</strong> ကို နှိပ်လိုက်ပါက ဖုန်းစခရင်ပေါ်တွင် စိန်ရတနာ App Icon ပေါ်လာပါမည်။</li>
+                    </ol>
+                </div>
+
+                <div class="bg-[#fbf3e0] p-3 rounded-xl border border-[#e6cfa3]">
+                    <div class="font-bold text-[#5c161d] mb-1">🍎 iPhone / iPad များအတွက် (Safari Browser)</div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs">
+                        <li>အောက်ခြေအလယ်ရှိ <strong>Share ခလုတ် (□↑)</strong> ကို နှိပ်ပါ။</li>
+                        <li>အောက်သို့ဆွဲပြီး <strong>"Add to Home Screen"</strong> ကို နှိပ်ပါ။</li>
+                        <li>ညာဘက်အပေါ်ရှိ <strong>"Add"</strong> ကို နှိပ်ပါ။</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+                <button onclick="closeInstallModal()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#5c161d] text-[#fdf6e7] hover:bg-[#7a1f28]">
+                    နားလည်ပါပြီ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal for Clearing Notes -->
+    <div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-[#fffdf9] border-2 border-[#d4af37] rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+            <h3 class="text-base font-extrabold text-[#5c161d] mb-2">မှတ်စုအားလုံး ဖျက်မည်လား?</h3>
+            <p class="text-xs sm:text-sm text-[#5c4932] mb-5">သင်ရေးမှတ်ထားသော ၂၀၂၇ ခုနှစ် မှတ်စုအားလုံးကို အပြီးတိုင် ဖျက်ပစ်ပါမည်။</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeClearModal()" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-[#fbf3e0] border border-[#d6c39c] text-[#5c161d]">
+                    မဖျက်တော့ပါ
+                </button>
+                <button onclick="confirmClearNotes()" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#8c232d] hover:bg-[#66171f] text-white">
+                    ဖျက်မည်
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const calendarMonths2027 = [
+            {
+                id: "jan", enTitle: "Jan", myTitle: "ဇန်နဝါရီ", lunarHeader: "နတ်တော်/ပြာသို",
+                days: [
+                    { date: "1-1-27", lunar: "နတ်တော်လဆုတ် (၈) ရက်", day: "၆ သောကြာ", type: "holiday", label: "နိုင်ငံတကာ နှစ်သစ်ကူးနေ့" },
+                    { date: "2-1-27", lunar: "နတ်တော်လဆုတ် (၉) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "3-1-27", lunar: "နတ်တော်လဆုတ် (၁၀) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "4-1-27", lunar: "နတ်တော်လဆုတ် (၁၁) ရက်", day: "၂ တနင်္လာ", type: "holiday", label: "လွတ်လပ်ရေးနေ့" },
+                    { date: "5-1-27", lunar: "နတ်တော်လဆုတ် (၁၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "6-1-27", lunar: "နတ်တော်လဆုတ် (၁၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "7-1-27", lunar: "နတ်တော်လကွယ်နေ့", day: "၅ ကြာသပတေး", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "8-1-27", lunar: "ပြာသိုလဆန်း (၁) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "9-1-27", lunar: "ပြာသိုလဆန်း (၂) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "10-1-27", lunar: "ပြာသိုလဆန်း (၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "11-1-27", lunar: "ပြာသိုလဆန်း (၄) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "12-1-27", lunar: "ပြာသိုလဆန်း (၅) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "13-1-27", lunar: "ပြာသိုလဆန်း (၆) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "14-1-27", lunar: "ပြာသိုလဆန်း (၇) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "15-1-27", lunar: "ပြာသိုလဆန်း (၈) ရက်", day: "၆ သောကြာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "16-1-27", lunar: "ပြာသိုလဆန်း (၉) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "17-1-27", lunar: "ပြာသိုလဆန်း (၁၀) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "18-1-27", lunar: "ပြာသိုလဆန်း (၁၁) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "19-1-27", lunar: "ပြာသိုလဆန်း (၁၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "20-1-27", lunar: "ပြာသိုလဆန်း (၁၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "21-1-27", lunar: "ပြာသိုလဆန်း (၁၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "22-1-27", lunar: "ပြာသိုလပြည့်နေ့", day: "၆ သောကြာ", type: "sabbath", moon: "full", label: "အမေများနေ့ (ဥပုသ်)" },
+                    { date: "23-1-27", lunar: "ပြာသိုလဆုတ် (၁) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "24-1-27", lunar: "ပြာသိုလဆုတ် (၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "25-1-27", lunar: "ပြာသိုလဆုတ် (၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "26-1-27", lunar: "ပြာသိုလဆုတ် (၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "27-1-27", lunar: "ပြာသိုလဆုတ် (၅) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "28-1-27", lunar: "ပြာသိုလဆုတ် (၆) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "29-1-27", lunar: "ပြာသိုလဆုတ် (၇) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "30-1-27", lunar: "ပြာသိုလဆုတ် (၈) ရက်", day: "၇ စနေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "31-1-27", lunar: "ပြာသိုလဆုတ် (၉) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" }
+                ]
+            },
+            {
+                id: "feb", enTitle: "Feb", myTitle: "ဖေဖော်ဝါရီ", lunarHeader: "ပြာသို/တပို့တွဲ",
+                days: [
+                    { date: "1-2-27", lunar: "ပြာသိုလဆုတ် (၁၀) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "2-2-27", lunar: "ပြာသိုလဆုတ် (၁၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "3-2-27", lunar: "ပြာသိုလဆုတ် (၁၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "4-2-27", lunar: "ပြာသိုလဆုတ် (၁၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "5-2-27", lunar: "ပြာသိုလဆုတ် (၁၄) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "6-2-27", lunar: "ပြာသိုလကွယ်နေ့", day: "၇ စနေ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "7-2-27", lunar: "တပို့တွဲလဆန်း (၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "holiday", label: "တရုတ်နှစ်သစ်ကူးနေ့" },
+                    { date: "8-2-27", lunar: "တပို့တွဲလဆန်း (၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "9-2-27", lunar: "တပို့တွဲလဆန်း (၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "10-2-27", lunar: "တပို့တွဲလဆန်း (၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "11-2-27", lunar: "တပို့တွဲလဆန်း (၅) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "12-2-27", lunar: "တပို့တွဲလဆန်း (၆) ရက်", day: "၆ သောကြာ", type: "holiday", label: "ပြည်ထောင်စုနေ့" },
+                    { date: "13-2-27", lunar: "တပို့တွဲလဆန်း (၇) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "14-2-27", lunar: "တပို့တွဲလဆန်း (၈) ရက်", day: "၁ တနင်္ဂနွေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "15-2-27", lunar: "တပို့တွဲလဆန်း (၉) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "16-2-27", lunar: "တပို့တွဲလဆန်း (၁၀) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "17-2-27", lunar: "တပို့တွဲလဆန်း (၁၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "18-2-27", lunar: "တပို့တွဲလဆန်း (၁၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "19-2-27", lunar: "တပို့တွဲလဆန်း (၁၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "20-2-27", lunar: "တပို့တွဲလဆန်း (၁၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "21-2-27", lunar: "တပို့တွဲလပြည့်နေ့", day: "၁ တနင်္ဂနွေ", type: "sabbath", moon: "full", label: "ထမနဲပွဲတော်နေ့ (ဥပုသ်)" },
+                    { date: "22-2-27", lunar: "တပို့တွဲလဆုတ် (၁) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "23-2-27", lunar: "တပို့တွဲလဆုတ် (၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "24-2-27", lunar: "တပို့တွဲလဆုတ် (၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "25-2-27", lunar: "တပို့တွဲလဆုတ် (၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "26-2-27", lunar: "တပို့တွဲလဆုတ် (၅) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "27-2-27", lunar: "တပို့တွဲလဆုတ် (၆) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "28-2-27", lunar: "တပို့တွဲလဆုတ် (၇) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" }
+                ]
+            },
+            {
+                id: "mar", enTitle: "Mar", myTitle: "မတ်", lunarHeader: "တပို့တွဲ/တပေါင်း",
+                days: [
+                    { date: "1-3-27", lunar: "တပို့တွဲလဆုတ် (၈) ရက်", day: "၂ တနင်္လာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "2-3-27", lunar: "တပို့တွဲလဆုတ် (၉) ရက်", day: "၃ အင်္ဂါ", type: "holiday", label: "တောင်သူလယ်သမားနေ့" },
+                    { date: "3-3-27", lunar: "တပို့တွဲလဆုတ် (၁၀) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "4-3-27", lunar: "တပို့တွဲလဆုတ် (၁၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "5-3-27", lunar: "တပို့တွဲလဆုတ် (၁၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "6-3-27", lunar: "တပို့တွဲလဆုတ် (၁၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "7-3-27", lunar: "တပို့တွဲလကွယ်နေ့", day: "၁ တနင်္ဂနွေ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "8-3-27", lunar: "တပေါင်းလဆန်း (၁) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "9-3-27", lunar: "တပေါင်းလဆန်း (၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "10-3-27", lunar: "တပေါင်းလဆန်း (၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "11-3-27", lunar: "တပေါင်းလဆန်း (၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "12-3-27", lunar: "တပေါင်းလဆန်း (၅) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "13-3-27", lunar: "တပေါင်းလဆန်း (၆) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "14-3-27", lunar: "တပေါင်းလဆန်း (၇) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "15-3-27", lunar: "တပေါင်းလဆန်း (၈) ရက်", day: "၂ တနင်္လာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "16-3-27", lunar: "တပေါင်းလဆန်း (၉) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "17-3-27", lunar: "တပေါင်းလဆန်း (၁၀) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "18-3-27", lunar: "တပေါင်းလဆန်း (၁၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "19-3-27", lunar: "တပေါင်းလဆန်း (၁၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "20-3-27", lunar: "တပေါင်းလဆန်း (၁၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "21-3-27", lunar: "တပေါင်းလဆန်း (၁၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "22-3-27", lunar: "တပေါင်းလပြည့်နေ့", day: "၂ တနင်္လာ", type: "sabbath", moon: "full", label: "တပေါင်းလပြည့် ဥပုသ်နေ့" },
+                    { date: "23-3-27", lunar: "တပေါင်းလဆုတ် (၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "24-3-27", lunar: "တပေါင်းလဆုတ် (၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "25-3-27", lunar: "တပေါင်းလဆုတ် (၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "26-3-27", lunar: "တပေါင်းလဆုတ် (၄) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "27-3-27", lunar: "တပေါင်းလဆုတ် (၅) ရက်", day: "၇ စနေ", type: "holiday", label: "တပ်မတော်နေ့" },
+                    { date: "28-3-27", lunar: "တပေါင်းလဆုတ် (၆) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "29-3-27", lunar: "တပေါင်းလဆုတ် (၇) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "30-3-27", lunar: "တပေါင်းလဆုတ် (၈) ရက်", day: "၃ အင်္ဂါ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "31-3-27", lunar: "တပေါင်းလဆုတ် (၉) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" }
+                ]
+            },
+            {
+                id: "apr", enTitle: "Apr", myTitle: "ဧပြီ", lunarHeader: "တပေါင်း/တန်ခူး",
+                days: [
+                    { date: "1-4-27", lunar: "တပေါင်းလဆုတ် (၁၀) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "2-4-27", lunar: "တပေါင်းလဆုတ် (၁၁) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "3-4-27", lunar: "တပေါင်းလဆုတ် (၁၂) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "4-4-27", lunar: "တပေါင်းလဆုတ် (၁၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "5-4-27", lunar: "တပေါင်းလဆုတ် (၁၄) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "6-4-27", lunar: "တပေါင်းလကွယ်နေ့", day: "၃ အင်္ဂါ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "7-4-27", lunar: "တန်ခူးလဆန်း (၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "8-4-27", lunar: "တန်ခူးလဆန်း (၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "9-4-27", lunar: "တန်ခူးလဆန်း (၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "10-4-27", lunar: "တန်ခူးလဆန်း (၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "11-4-27", lunar: "တန်ခူးလဆန်း (၅) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "12-4-27", lunar: "တန်ခူးလဆန်း (၆) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "13-4-27", lunar: "တန်ခူးလဆန်း (၇) ရက်", day: "၃ အင်္ဂါ", type: "holiday", label: "မဟာသင်္ကြန်အကြိုနေ့" },
+                    { date: "14-4-27", lunar: "တန်ခူးလဆန်း (၈) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "holiday", label: "မဟာသင်္ကြန်အကျနေ့ (ဥပုသ်)" },
+                    { date: "15-4-27", lunar: "တန်ခူးလဆန်း (၉) ရက်", day: "၅ ကြာသပတေး", type: "holiday", label: "မဟာသင်္ကြန်အကြတ်နေ့" },
+                    { date: "16-4-27", lunar: "တန်ခူးလဆန်း (၁၀) ရက်", day: "၆ သောကြာ", type: "holiday", label: "မဟာသင်္ကြန်အတက်နေ့" },
+                    { date: "17-4-27", lunar: "တန်ခူးလဆန်း (၁၁) ရက်", day: "၇ စနေ", type: "holiday", label: "မြန်မာနှစ်ဆန်း (၁) ရက် (၁၃၈၉ ခုနှစ်)" },
+                    { date: "18-4-27", lunar: "တန်ခူးလဆန်း (၁၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "19-4-27", lunar: "တန်ခူးလဆန်း (၁၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "20-4-27", lunar: "တန်ခူးလဆန်း (၁၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "21-4-27", lunar: "တန်ခူးလပြည့်နေ့", day: "၄ ဗုဒ္ဓဟူး", type: "sabbath", moon: "full", label: "တန်ခူးလပြည့် ဥပုသ်နေ့" },
+                    { date: "22-4-27", lunar: "တန်ခူးလဆုတ် (၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "23-4-27", lunar: "တန်ခူးလဆုတ် (၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "24-4-27", lunar: "တန်ခူးလဆုတ် (၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "25-4-27", lunar: "တန်ခူးလဆုတ် (၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "26-4-27", lunar: "တန်ခူးလဆုတ် (၅) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "27-4-27", lunar: "တန်ခူးလဆုတ် (၆) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "28-4-27", lunar: "တန်ခူးလဆုတ် (၇) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "29-4-27", lunar: "တန်ခူးလဆုတ် (၈) ရက်", day: "၅ ကြာသပတေး", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "30-4-27", lunar: "တန်ခူးလဆုတ် (၉) ရက်", day: "၆ သောကြာ", type: "regular" }
+                ]
+            },
+            {
+                id: "may", enTitle: "May", myTitle: "မေ", lunarHeader: "တန်ခူး/ကဆုန်",
+                days: [
+                    { date: "1-5-27", lunar: "တန်ခူးလဆုတ် (၁၀) ရက်", day: "၇ စနေ", type: "holiday", label: "ကမ္ဘာ့အလုပ်သမားနေ့" },
+                    { date: "2-5-27", lunar: "တန်ခူးလဆုတ် (၁၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "3-5-27", lunar: "တန်ခူးလဆုတ် (၁၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "4-5-27", lunar: "တန်ခူးလဆုတ် (၁၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "5-5-27", lunar: "တန်ခူးလကွယ်နေ့", day: "၄ ဗုဒ္ဓဟူး", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "6-5-27", lunar: "ကဆုန်လဆန်း (၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "7-5-27", lunar: "ကဆုန်လဆန်း (၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "8-5-27", lunar: "ကဆုန်လဆန်း (၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "9-5-27", lunar: "ကဆုန်လဆန်း (၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "10-5-27", lunar: "ကဆုန်လဆန်း (၅) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "11-5-27", lunar: "ကဆုန်လဆန်း (၆) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "12-5-27", lunar: "ကဆုန်လဆန်း (၇) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "13-5-27", lunar: "ကဆုန်လဆန်း (၈) ရက်", day: "၅ ကြာသပတေး", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "14-5-27", lunar: "ကဆုန်လဆန်း (၉) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "15-5-27", lunar: "ကဆုန်လဆန်း (၁၀) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "16-5-27", lunar: "ကဆုန်လဆန်း (၁၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "17-5-27", lunar: "ကဆုန်လဆန်း (၁၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "18-5-27", lunar: "ကဆုန်လဆန်း (၁၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "19-5-27", lunar: "ကဆုန်လဆန်း (၁၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "20-5-27", lunar: "ကဆုန်လပြည့်နေ့", day: "၅ ကြာသပတေး", type: "sabbath", moon: "full", label: "ဗုဒ္ဓနေ့ (ညောင်ရေသွန်းပွဲ / ဥပုသ်)" },
+                    { date: "21-5-27", lunar: "ကဆုန်လဆုတ် (၁) ရက်", day: "၆ သောကြာ", type: "holiday", label: "ကဆုန်လပြည့်ကျော် ရုံးပိတ်ရက်" },
+                    { date: "22-5-27", lunar: "ကဆုန်လဆုတ် (၂) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "23-5-27", lunar: "ကဆုန်လဆုတ် (၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "24-5-27", lunar: "ကဆုန်လဆုတ် (၄) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "25-5-27", lunar: "ကဆုန်လဆုတ် (၅) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "26-5-27", lunar: "ကဆုန်လဆုတ် (၆) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "27-5-27", lunar: "ကဆုန်လဆုတ် (၇) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "28-5-27", lunar: "ကဆုန်လဆုတ် (၈) ရက်", day: "၆ သောကြာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "29-5-27", lunar: "ကဆုန်လဆုတ် (၉) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "30-5-27", lunar: "ကဆုန်လဆုတ် (၁၀) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "31-5-27", lunar: "ကဆုန်လဆုတ် (၁၁) ရက်", day: "၂ တနင်္လာ", type: "regular" }
+                ]
+            },
+            {
+                id: "jun", enTitle: "Jun", myTitle: "ဇွန်", lunarHeader: "ကဆုန်/နယုန်",
+                days: [
+                    { date: "1-6-27", lunar: "ကဆုန်လဆုတ် (၁၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "2-6-27", lunar: "ကဆုန်လဆုတ် (၁၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "3-6-27", lunar: "ကဆုန်လဆုတ် (၁၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "4-6-27", lunar: "ကဆုန်လကွယ်နေ့", day: "၆ သောကြာ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "5-6-27", lunar: "နယုန်လဆန်း (၁) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "6-6-27", lunar: "နယုန်လဆန်း (၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "7-6-27", lunar: "နယုန်လဆန်း (၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "8-6-27", lunar: "နယုန်လဆန်း (၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "9-6-27", lunar: "နယုန်လဆန်း (၅) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "10-6-27", lunar: "နယုန်လဆန်း (၆) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "11-6-27", lunar: "နယုန်လဆန်း (၇) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "12-6-27", lunar: "နယုန်လဆန်း (၈) ရက်", day: "၇ စနေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "13-6-27", lunar: "နယုန်လဆန်း (၉) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "14-6-27", lunar: "နယုန်လဆန်း (၁၀) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "15-6-27", lunar: "နယုန်လဆန်း (၁၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "16-6-27", lunar: "နယုန်လဆန်း (၁၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "17-6-27", lunar: "နယုန်လဆန်း (၁၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "18-6-27", lunar: "နယုန်လဆန်း (၁၄) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "19-6-27", lunar: "နယုန်လပြည့်နေ့", day: "၇ စနေ", type: "sabbath", moon: "full", label: "မဟာသမယအခါတော်နေ့ (ဥပုသ်)" },
+                    { date: "20-6-27", lunar: "နယုန်လဆုတ် (၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "21-6-27", lunar: "နယုန်လဆုတ် (၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "22-6-27", lunar: "နယုန်လဆုတ် (၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "23-6-27", lunar: "နယုန်လဆုတ် (၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "24-6-27", lunar: "နယုန်လဆုတ် (၅) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "25-6-27", lunar: "နယုန်လဆုတ် (၆) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "26-6-27", lunar: "နယုန်လဆုတ် (၇) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "27-6-27", lunar: "နယုန်လဆုတ် (၈) ရက်", day: "၁ တနင်္ဂနွေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "28-6-27", lunar: "နယုန်လဆုတ် (၉) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "29-6-27", lunar: "နယုန်လဆုတ် (၁၀) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "30-6-27", lunar: "နယုန်လဆုတ် (၁၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" }
+                ]
+            },
+            {
+                id: "jul", enTitle: "Jul", myTitle: "ဇူလိုင်", lunarHeader: "နယုန်/ဝါဆို",
+                days: [
+                    { date: "1-7-27", lunar: "နယုန်လဆုတ် (၁၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "2-7-27", lunar: "နယုန်လဆုတ် (၁၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "3-7-27", lunar: "နယုန်လကွယ်နေ့", day: "၇ စနေ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "4-7-27", lunar: "ဝါဆိုလဆန်း (၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "5-7-27", lunar: "ဝါဆိုလဆန်း (၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "6-7-27", lunar: "ဝါဆိုလဆန်း (၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "7-7-27", lunar: "ဝါဆိုလဆန်း (၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "8-7-27", lunar: "ဝါဆိုလဆန်း (၅) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "9-7-27", lunar: "ဝါဆိုလဆန်း (၆) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "10-7-27", lunar: "ဝါဆိုလဆန်း (၇) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "11-7-27", lunar: "ဝါဆိုလဆန်း (၈) ရက်", day: "၁ တနင်္ဂနွေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "12-7-27", lunar: "ဝါဆိုလဆန်း (၉) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "13-7-27", lunar: "ဝါဆိုလဆန်း (၁၀) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "14-7-27", lunar: "ဝါဆိုလဆန်း (၁၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "15-7-27", lunar: "ဝါဆိုလဆန်း (၁၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "16-7-27", lunar: "ဝါဆိုလဆန်း (၁၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "17-7-27", lunar: "ဝါဆိုလဆန်း (၁၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "18-7-27", lunar: "ဝါဆိုလပြည့်နေ့", day: "၁ တနင်္ဂနွေ", type: "holiday", moon: "full", label: "ဓမ္မစကြာအခါတော်နေ့ / ဝါဆိုလပြည့်နေ့" },
+                    { date: "19-7-27", lunar: "ဝါဆိုလဆုတ် (၁) ရက်", day: "၂ တနင်္လာ", type: "holiday", label: "အာဇာနည်နေ့" },
+                    { date: "20-7-27", lunar: "ဝါဆိုလဆုတ် (၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "21-7-27", lunar: "ဝါဆိုလဆုတ် (၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "22-7-27", lunar: "ဝါဆိုလဆုတ် (၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "23-7-27", lunar: "ဝါဆိုလဆုတ် (၅) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "24-7-27", lunar: "ဝါဆိုလဆုတ် (၆) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "25-7-27", lunar: "ဝါဆိုလဆုတ် (၇) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "26-7-27", lunar: "ဝါဆိုလဆုတ် (၈) ရက်", day: "၂ တနင်္လာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "27-7-27", lunar: "ဝါဆိုလဆုတ် (၉) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "28-7-27", lunar: "ဝါဆိုလဆုတ် (၁၀) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "29-7-27", lunar: "ဝါဆိုလဆုတ် (၁၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "30-7-27", lunar: "ဝါဆိုလဆုတ် (၁၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "31-7-27", lunar: "ဝါဆိုလဆုတ် (၁၃) ရက်", day: "၇ စနေ", type: "weekend" }
+                ]
+            },
+            {
+                id: "aug", enTitle: "Aug", myTitle: "ဩဂုတ်", lunarHeader: "ဝါဆို/ဝါခေါင်",
+                days: [
+                    { date: "1-8-27", lunar: "ဝါဆိုလဆုတ် (၁၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "2-8-27", lunar: "ဝါဆိုလကွယ်နေ့", day: "၂ တနင်္လာ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "3-8-27", lunar: "ဝါခေါင်လဆန်း (၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "4-8-27", lunar: "ဝါခေါင်လဆန်း (၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "5-8-27", lunar: "ဝါခေါင်လဆန်း (၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "6-8-27", lunar: "ဝါခေါင်လဆန်း (၄) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "7-8-27", lunar: "ဝါခေါင်လဆန်း (၅) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "8-8-27", lunar: "ဝါခေါင်လဆန်း (၆) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "9-8-27", lunar: "ဝါခေါင်လဆန်း (၇) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "10-8-27", lunar: "ဝါခေါင်လဆန်း (၈) ရက်", day: "၃ အင်္ဂါ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "11-8-27", lunar: "ဝါခေါင်လဆန်း (၉) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "12-8-27", lunar: "ဝါခေါင်လဆန်း (၁၀) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "13-8-27", lunar: "ဝါခေါင်လဆန်း (၁၁) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "14-8-27", lunar: "ဝါခေါင်လဆန်း (၁၂) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "15-8-27", lunar: "ဝါခေါင်လဆန်း (၁၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "16-8-27", lunar: "ဝါခေါင်လဆန်း (၁၄) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "17-8-27", lunar: "ဝါခေါင်လပြည့်နေ့", day: "၃ အင်္ဂါ", type: "sabbath", moon: "full", label: "မေတ္တာအခါတော်နေ့ (ဥပုသ်)" },
+                    { date: "18-8-27", lunar: "ဝါခေါင်လဆုတ် (၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "19-8-27", lunar: "ဝါခေါင်လဆုတ် (၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "20-8-27", lunar: "ဝါခေါင်လဆုတ် (၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "21-8-27", lunar: "ဝါခေါင်လဆုတ် (၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "22-8-27", lunar: "ဝါခေါင်လဆုတ် (၅) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "23-8-27", lunar: "ဝါခေါင်လဆုတ် (၆) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "24-8-27", lunar: "ဝါခေါင်လဆုတ် (၇) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "25-8-27", lunar: "ဝါခေါင်လဆုတ် (၈) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "26-8-27", lunar: "ဝါခေါင်လဆုတ် (၉) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "27-8-27", lunar: "ဝါခေါင်လဆုတ် (၁၀) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "28-8-27", lunar: "ဝါခေါင်လဆုတ် (၁၁) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "29-8-27", lunar: "ဝါခေါင်လဆုတ် (၁၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "30-8-27", lunar: "ဝါခေါင်လဆုတ် (၁၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "31-8-27", lunar: "ဝါခေါင်လကွယ်နေ့", day: "၃ အင်္ဂါ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" }
+                ]
+            },
+            {
+                id: "sep", enTitle: "Sep", myTitle: "စက်တင်ဘာ", lunarHeader: "တော်သလင်း/သီတင်းကျွတ်",
+                days: [
+                    { date: "1-9-27", lunar: "တော်သလင်းလဆန်း (၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "2-9-27", lunar: "တော်သလင်းလဆန်း (၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "3-9-27", lunar: "တော်သလင်းလဆန်း (၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "4-9-27", lunar: "တော်သလင်းလဆန်း (၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "5-9-27", lunar: "တော်သလင်းလဆန်း (၅) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "6-9-27", lunar: "တော်သလင်းလဆန်း (၆) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "7-9-27", lunar: "တော်သလင်းလဆန်း (၇) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "8-9-27", lunar: "တော်သလင်းလဆန်း (၈) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "9-9-27", lunar: "တော်သလင်းလဆန်း (၉) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "10-9-27", lunar: "တော်သလင်းလဆန်း (၁၀) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "11-9-27", lunar: "တော်သလင်းလဆန်း (၁၁) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "12-9-27", lunar: "တော်သလင်းလဆန်း (၁၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "13-9-27", lunar: "တော်သလင်းလဆန်း (၁၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "14-9-27", lunar: "တော်သလင်းလဆန်း (၁၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "15-9-27", lunar: "တော်သလင်းလပြည့်နေ့", day: "၄ ဗုဒ္ဓဟူး", type: "sabbath", moon: "full", label: "ဂရုဓမ္မအခါတော်နေ့ (ဥပုသ်)" },
+                    { date: "16-9-27", lunar: "တော်သလင်းလဆုတ် (၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "17-9-27", lunar: "တော်သလင်းလဆုတ် (၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "18-9-27", lunar: "တော်သလင်းလဆုတ် (၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "19-9-27", lunar: "တော်သလင်းလဆုတ် (၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "20-9-27", lunar: "တော်သလင်းလဆုတ် (၅) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "21-9-27", lunar: "တော်သလင်းလဆုတ် (၆) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "22-9-27", lunar: "တော်သလင်းလဆုတ် (၇) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "23-9-27", lunar: "တော်သလင်းလဆုတ် (၈) ရက်", day: "၅ ကြာသပတေး", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "24-9-27", lunar: "တော်သလင်းလဆုတ် (၉) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "25-9-27", lunar: "တော်သလင်းလဆုတ် (၁၀) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "26-9-27", lunar: "တော်သလင်းလဆုတ် (၁၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "27-9-27", lunar: "တော်သလင်းလဆုတ် (၁၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "28-9-27", lunar: "တော်သလင်းလဆုတ် (၁၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "29-9-27", lunar: "တော်သလင်းလဆုတ် (၁၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "30-9-27", lunar: "တော်သလင်းလကွယ်နေ့", day: "၅ ကြာသပတေး", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" }
+                ]
+            },
+            {
+                id: "oct", enTitle: "Oct", myTitle: "အောက်တိုဘာ", lunarHeader: "သီတင်းကျွတ်/တန်ဆောင်မုန်း",
+                days: [
+                    { date: "1-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "2-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၂) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "3-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "4-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၄) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "5-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၅) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "6-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၆) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "7-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၇) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "8-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၈) ရက်", day: "၆ သောကြာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "9-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၉) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "10-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁၀) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "11-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁၁) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "12-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "13-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "14-10-27", lunar: "သီတင်းကျွတ်လဆန်း (၁၄) ရက်", day: "၅ ကြာသပတေး", type: "holiday", label: "သီတင်းကျွတ်အဖိတ်နေ့" },
+                    { date: "15-10-27", lunar: "သီတင်းကျွတ်လပြည့်နေ့", day: "၆ သောကြာ", type: "holiday", moon: "full", label: "အဘိဓမ္မာအခါတော်နေ့ (သီတင်းကျွတ်လပြည့်နေ့)" },
+                    { date: "16-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၁) ရက်", day: "၇ စနေ", type: "holiday", label: "သီတင်းကျွတ်လပြည့်ကျော် ရုံးပိတ်ရက်" },
+                    { date: "17-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "18-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "19-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "20-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၅) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "21-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၆) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "22-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၇) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "23-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၈) ရက်", day: "၇ စနေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "24-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၉) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "25-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၁၀) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "26-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၁၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "27-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၁၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "28-10-27", lunar: "သီတင်းကျွတ်လဆုတ် (၁၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "29-10-27", lunar: "သီတင်းကျွတ်လကွယ်နေ့", day: "၆ သောကြာ", type: "sabbath", moon: "new", label: "ဒီပါဝလီနေ့ (ဥပုသ်)" },
+                    { date: "30-10-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "31-10-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၂) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" }
+                ]
+            },
+            {
+                id: "nov", enTitle: "Nov", myTitle: "နိုဝင်ဘာ", lunarHeader: "တန်ဆောင်မုန်း/နတ်တော်",
+                days: [
+                    { date: "1-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၃) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "2-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၄) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "3-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၅) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "4-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၆) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "5-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၇) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "6-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၈) ရက်", day: "၇ စနေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "7-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၉) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "8-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁၀) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "9-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "10-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "11-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "12-11-27", lunar: "တန်ဆောင်မုန်းလဆန်း (၁၄) ရက်", day: "၆ သောကြာ", type: "holiday", label: "တန်ဆောင်တိုင်အဖိတ်နေ့" },
+                    { date: "13-11-27", lunar: "တန်ဆောင်မုန်းလပြည့်နေ့", day: "၇ စနေ", type: "sabbath", moon: "full", label: "သာမညဖလအခါတော်နေ့ (ဥပုသ်)" },
+                    { date: "14-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "15-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၂) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "16-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၃) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "17-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၄) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "18-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၅) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "19-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၆) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "20-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၇) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "21-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၈) ရက်", day: "၁ တနင်္ဂနွေ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "22-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၉) ရက်", day: "၂ တနင်္လာ", type: "holiday", label: "အမျိုးသားနေ့ ရုံးပိတ်ရက်" },
+                    { date: "23-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁၀) ရက်", day: "၃ အင်္ဂါ", type: "holiday", label: "အမျိုးသားနေ့" },
+                    { date: "24-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁၁) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "25-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁၂) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "26-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁၃) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "27-11-27", lunar: "တန်ဆောင်မုန်းလဆုတ် (၁၄) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "28-11-27", lunar: "တန်ဆောင်မုန်းလကွယ်နေ့", day: "၁ တနင်္ဂနွေ", type: "sabbath", moon: "new", label: "ဥပုသ်နေ့" },
+                    { date: "29-11-27", lunar: "နတ်တော်လဆန်း (၁) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "30-11-27", lunar: "နတ်တော်လဆန်း (၂) ရက်", day: "၃ အင်္ဂါ", type: "regular" }
+                ]
+            },
+            {
+                id: "dec", enTitle: "Dec", myTitle: "ဒီဇင်ဘာ", lunarHeader: "နတ်တော်/ပြာသို",
+                days: [
+                    { date: "1-12-27", lunar: "နတ်တော်လဆန်း (၃) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "2-12-27", lunar: "နတ်တော်လဆန်း (၄) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "3-12-27", lunar: "နတ်တော်လဆန်း (၅) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "4-12-27", lunar: "နတ်တော်လဆန်း (၆) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "5-12-27", lunar: "နတ်တော်လဆန်း (၇) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "6-12-27", lunar: "နတ်တော်လဆန်း (၈) ရက်", day: "၂ တနင်္လာ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "7-12-27", lunar: "နတ်တော်လဆန်း (၉) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "8-12-27", lunar: "နတ်တော်လဆန်း (၁၀) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "9-12-27", lunar: "နတ်တော်လဆန်း (၁၁) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "10-12-27", lunar: "နတ်တော်လဆန်း (၁၂) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "11-12-27", lunar: "နတ်တော်လဆန်း (၁၃) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "12-12-27", lunar: "နတ်တော်လဆန်း (၁၄) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "13-12-27", lunar: "နတ်တော်လပြည့်နေ့", day: "၂ တနင်္လာ", type: "sabbath", moon: "full", label: "စာဆိုတော်နေ့ (ဥပုသ်)" },
+                    { date: "14-12-27", lunar: "နတ်တော်လဆုတ် (၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "15-12-27", lunar: "နတ်တော်လဆုတ် (၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "16-12-27", lunar: "နတ်တော်လဆုတ် (၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "17-12-27", lunar: "နတ်တော်လဆုတ် (၄) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "18-12-27", lunar: "နတ်တော်လဆုတ် (၅) ရက်", day: "၇ စနေ", type: "weekend" },
+                    { date: "19-12-27", lunar: "နတ်တော်လဆုတ် (၆) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "20-12-27", lunar: "နတ်တော်လဆုတ် (၇) ရက်", day: "၂ တနင်္လာ", type: "regular" },
+                    { date: "21-12-27", lunar: "နတ်တော်လဆုတ် (၈) ရက်", day: "၃ အင်္ဂါ", type: "sabbath", label: "ဥပုသ်နေ့" },
+                    { date: "22-12-27", lunar: "နတ်တော်လဆုတ် (၉) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "23-12-27", lunar: "နတ်တော်လဆုတ် (၁၀) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "24-12-27", lunar: "နတ်တော်လဆုတ် (၁၁) ရက်", day: "၆ သောကြာ", type: "regular" },
+                    { date: "25-12-27", lunar: "နတ်တော်လဆုတ် (၁၂) ရက်", day: "၇ စနေ", type: "holiday", label: "ခရစ္စမတ်နေ့" },
+                    { date: "26-12-27", lunar: "နတ်တော်လဆုတ် (၁၃) ရက်", day: "၁ တနင်္ဂနွေ", type: "weekend" },
+                    { date: "27-12-27", lunar: "နတ်တော်လကွယ်နေ့", day: "၂ တနင်္လာ", type: "holiday", moon: "new", label: "ကရင်နှစ်သစ်ကူးနေ့ (ဥပုသ်)" },
+                    { date: "28-12-27", lunar: "ပြာသိုလဆန်း (၁) ရက်", day: "၃ အင်္ဂါ", type: "regular" },
+                    { date: "29-12-27", lunar: "ပြာသိုလဆန်း (၂) ရက်", day: "၄ ဗုဒ္ဓဟူး", type: "regular" },
+                    { date: "30-12-27", lunar: "ပြာသိုလဆန်း (၃) ရက်", day: "၅ ကြာသပတေး", type: "regular" },
+                    { date: "31-12-27", lunar: "ပြာသိုလဆန်း (၄) ရက်", day: "၆ သောကြာ", type: "holiday", label: "နှစ်ကုန်ရုံးပိတ်ရက်" }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = "sytn_2027_cal_tasks_v1";
+        let savedNotes = {};
+        try {
+            savedNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+            savedNotes = {};
         }
 
-        const mmHeader = mmNames.map(n => n.replace(/လ$/, '')).join('/');
-        const sec = document.createElement('section');
-        sec.className = 'ledger-month';
-        sec.id = `month-${m}`;
-        sec.innerHTML = `
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th class="col-eng">${ENG_SHORT[m]}</th>
-                <th class="col-mm">${mmHeader}</th>
-                <th class="col-day">နေ့</th>
-                <th class="col-note">လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        `;
-        ledger.appendChild(sec);
+        let currentFilter = "all";
+        let currentSlideIndex = 0;
 
-        const cCard = document.createElement('section');
-        cCard.className = 'classic-card';
-        cCard.id = `classic-month-${m}`;
-        cCard.innerHTML = `
-          <div class="classic-head"><span>${ENG_MONTHS[m]} ${YEAR}</span><span>${mmNames.map(n => n.replace(/လ$/, '')).join(' / ')}</span></div>
-          <div class="classic-weekdays">${MM_WEEKDAYS_SHORT.map(w => `<div>${w}</div>`).join('')}</div>
-          <div class="classic-days">${classicCells}</div>
-        `;
-        classic.appendChild(cCard);
-      }
+        function getMoonBadge(moon) {
+            if (moon === "full") {
+                return `<span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-300 border border-amber-700 mr-1 align-middle shadow-2xs" title="လပြည့်နေ့"></span>`;
+            }
+            if (moon === "new") {
+                return `<span class="inline-block w-2.5 h-2.5 rounded-full bg-stone-800 border border-amber-300 mr-1 align-middle" title="လကွယ်နေ့"></span>`;
+            }
+            return "";
+        }
 
-      document.querySelectorAll('[data-key]').forEach(el => {
-        el.addEventListener('click', () => openDayModal(el.dataset.key));
-      });
+        function getPillStyle(type) {
+            if (type === "holiday") return "pill-holiday font-bold";
+            if (type === "sabbath") return "pill-sabbath font-bold";
+            if (type === "weekend") return "pill-weekend font-semibold";
+            return "pill-regular font-medium";
+        }
 
-      renderTabs();
-      renderMapTable();
-    }
+        function getCardRowStyle(type) {
+            if (type === "holiday") return "row-holiday";
+            if (type === "sabbath") return "row-sabbath";
+            return "row-regular";
+        }
 
-    function renderTabs() {
-      const tabs = document.getElementById('monthTabs');
-      tabs.innerHTML = ENG_SHORT.map((s, m) => {
-        const mmClean = Array.from(monthMmMap[m]).map(n => n.replace(/လ$/, '')).join('/');
-        return `<button class="month-tab" type="button" data-m="${m}">${s} (${mmClean})</button>`;
-      }).join('');
-      tabs.querySelectorAll('.month-tab').forEach(btn => {
-        btn.addEventListener('click', () => jumpMonth(Number(btn.dataset.m)));
-      });
-    }
+        function renderTabsAndDots() {
+            const tabsBar = document.getElementById("monthTabsBar");
+            const dotsBar = document.getElementById("dotsBar");
+            tabsBar.innerHTML = calendarMonths2027.map((m, idx) => `
+                <button onclick="scrollToMonth(${idx})" id="tab-${idx}" class="month-tab px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs ${idx === currentSlideIndex ? 'font-bold bg-[#d4af37] text-[#3d0c11] shadow-xs' : 'font-medium text-[#fdf6e7] hover:bg-[#7a1f28]'} transition shrink-0 whitespace-nowrap">
+                    ${m.enTitle} (${m.lunarHeader})
+                </button>
+            `).join("");
 
-    function jumpMonth(m) {
-      document.querySelectorAll('.month-tab').forEach((b, i) => b.classList.toggle('active', i === m));
-      const id = mode === 'classic' ? `classic-month-${m}` : `month-${m}`;
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+            dotsBar.innerHTML = calendarMonths2027.map((m, idx) => `
+                <button onclick="scrollToMonth(${idx})" id="dot-${idx}" aria-label="${m.myTitle}" class="swipe-dot ${idx === currentSlideIndex ? 'w-6 bg-[#6b111a]' : 'w-2.5 bg-[#d6c39c]'} h-2 rounded-full transition-all"></button>
+            `).join("");
+        }
 
-    function openDayModal(key) {
-      activeKey = key;
-      const [y, m, d] = key.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const mm = getMyanmarInfo(dt);
-      const hol = HOLIDAYS[key];
-      document.getElementById('dayTitle').textContent = `${d}-${m}-${y} (${MM_WEEKDAYS_NUM[dt.getDay()]})`;
-      document.getElementById('dayMeta').textContent = `${mm.label}${hol ? ' — ' + hol : ''}`;
-      document.getElementById('dayInput').value = (tasks[key] && tasks[key].text) || '';
-      document.getElementById('dayModal').classList.add('open');
-    }
+        function renderAllMonths() {
+            const track = document.getElementById("swipeTrack");
+            if (!track) return;
+            const searchQuery = (document.getElementById("searchInput").value || "").trim().toLowerCase();
 
-    function renderTasksModal() {
-      const list = document.getElementById('tasksList');
-      const keys = Object.keys(tasks).filter(k => tasks[k] && tasks[k].text && tasks[k].text.trim()).sort();
-      if (!keys.length) {
-        list.innerHTML = '<p style="color:#6b7280;">လုပ်ဆောင်ရန် လုပ်ကိစ္စ မရှိသေးပါ။</p>';
-        return;
-      }
-      list.innerHTML = keys.map(k => `
-        <div class="task-row ${tasks[k].done ? 'done' : ''}">
-          <div><strong>${k}</strong><div class="task-text">${tasks[k].text}</div></div>
-          <div style="display:flex;gap:4px;">
-            <button class="close-btn" onclick="toggleDone('${k}')">${tasks[k].done ? 'ပြန်ဖွင့်' : 'ပြီးပြီ'}</button>
-            <button class="close-btn" onclick="delTask('${k}')">ဖျက်</button>
-          </div>
-        </div>
-      `).join('');
-    }
+            track.innerHTML = calendarMonths2027.map((month, mIdx) => {
+                const filteredDays = month.days.filter(d => {
+                    const userNote = (savedNotes[d.date] || "").toLowerCase();
+                    const matchesSearch = !searchQuery ||
+                        d.date.toLowerCase().includes(searchQuery) ||
+                        d.lunar.toLowerCase().includes(searchQuery) ||
+                        d.day.toLowerCase().includes(searchQuery) ||
+                        (d.label && d.label.toLowerCase().includes(searchQuery)) ||
+                        userNote.includes(searchQuery);
 
-    window.toggleDone = k => { tasks[k].done = !tasks[k].done; saveTasks(tasks); renderTasksModal(); renderAll(); };
-    window.delTask = k => { delete tasks[k]; saveTasks(tasks); renderTasksModal(); renderAll(); };
+                    if (!matchesSearch) return false;
+                    if (currentFilter === "special") return d.type === "holiday" || d.type === "sabbath";
+                    if (currentFilter === "notes") return Boolean(savedNotes[d.date] && savedNotes[d.date].trim());
+                    return true;
+                });
 
-    function renderMapTable() {
-      document.getElementById('mapBody').innerHTML = ENG_MONTHS.map((eng, m) => `
-        <tr>
-          <td><strong>${eng}</strong></td>
-          <td>${Array.from(monthMmMap[m]).map(n => n.replace(/လ$/, '')).join(', ')}</td>
-          <td><button class="close-btn" onclick="closeAllModals();jumpMonth(${m});">သွားရန်</button></td>
-        </tr>
-      `).join('');
-    }
+                const rowsHtml = filteredDays.length > 0
+                    ? filteredDays.map(d => {
+                        const pillClass = getPillStyle(d.type);
+                        const cardRowClass = getCardRowStyle(d.type);
+                        const moonHtml = getMoonBadge(d.moon);
+                        const userNote = savedNotes[d.date] || "";
+                        const labelBadge = d.label
+                            ? `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${d.type === 'holiday' ? 'bg-red-100 text-red-900 border border-red-300' : 'bg-amber-100 text-amber-900 border border-amber-300'} mr-1.5">${d.label}</span>`
+                            : "";
 
-    window.closeAllModals = () => document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+                        return `
+                            <div class="day-card-row ${cardRowClass} border rounded-xl p-2 sm:p-2.5 shadow-2xs transition hover:shadow-sm">
+                                <div class="grid grid-cols-[auto_1fr_auto] items-center gap-1.5 pb-1.5 border-b border-[#e5d6b8]/80">
+                                    <div class="${pillClass} rounded-lg px-2 py-0.5 text-[11px] sm:text-xs tracking-tight text-center shadow-2xs">
+                                        ${d.date}
+                                    </div>
+                                    <div class="${pillClass} justify-self-center rounded-lg px-2.5 py-0.5 text-[11px] sm:text-xs text-center leading-tight shadow-2xs max-w-full truncate">
+                                        ${moonHtml}${d.lunar}
+                                    </div>
+                                    <div class="${pillClass} rounded-lg px-2 py-0.5 text-[11px] sm:text-xs text-center shadow-2xs">
+                                        ${d.day}
+                                    </div>
+                                </div>
+                                <div class="pt-1.5 flex flex-wrap items-center gap-1">
+                                    ${labelBadge}
+                                    <input
+                                        type="text"
+                                        value="${userNote.replace(/"/g, '&quot;')}"
+                                        onchange="saveNote('${d.date}', this.value)"
+                                        oninput="debouncedSaveNote('${d.date}', this.value)"
+                                        placeholder="လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ ရေးမှတ်ရန်..."
+                                        aria-label="${d.date} လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ"
+                                        class="flex-1 min-w-[160px] bg-transparent border-b border-dotted border-[#a38b63] focus:border-solid focus:border-[#6b111a] focus:bg-white/90 rounded-xs px-1.5 py-0.5 text-xs sm:text-[13px] text-[#262220] placeholder-[#a89474]/80 focus:outline-none transition"
+                                    />
+                                </div>
+                            </div>
+                        `;
+                    }).join("")
+                    : `<div class="text-center py-8 text-xs text-[#8a704c] bg-[#fbf7ef] rounded-xl border border-dashed border-[#d6c39c]">ရွေးချယ်ထားသော နေ့ရက် မရှိပါ။</div>`;
 
-    function setMode(nextMode) {
-      mode = nextMode;
-      localStorage.setItem(MODE_KEY, mode);
-      document.body.classList.toggle('mode-classic', mode === 'classic');
-      document.getElementById('btnLedger').classList.toggle('active', mode === 'ledger');
-      document.getElementById('btnClassic').classList.toggle('active', mode === 'classic');
-    }
+                return `
+                    <section class="month-slide px-1 sm:px-2.5 py-1" data-month-index="${mIdx}">
+                        <div class="pill-header rounded-xl px-3.5 py-2 mb-2.5 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm sm:text-base font-extrabold tracking-wide">${month.enTitle}</span>
+                                <span class="text-amber-300/70">|</span>
+                                <span class="text-sm sm:text-base font-bold">${month.myTitle}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-semibold text-amber-100 bg-[#42090f]/70 px-2.5 py-0.5 rounded-lg border border-amber-400/40">
+                                ${month.lunarHeader}
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${rowsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+        }
 
-    document.getElementById('btnLedger').addEventListener('click', () => setMode('ledger'));
-    document.getElementById('btnClassic').addEventListener('click', () => setMode('classic'));
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      const now = new Date();
-      jumpMonth(now.getFullYear() === YEAR ? now.getMonth() : 0);
-    });
-    document.getElementById('mapBtn').addEventListener('click', () => document.getElementById('mapModal').classList.add('open'));
-    document.getElementById('tasksBtn').addEventListener('click', () => { renderTasksModal(); document.getElementById('tasksModal').classList.add('open'); });
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
+        let saveTimeout = null;
+        function saveNote(dateStr, value) {
+            if (value.trim()) savedNotes[dateStr] = value;
+            else delete savedNotes[dateStr];
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedNotes)); } catch (e) {}
 
-    document.getElementById('saveNoteBtn').addEventListener('click', () => {
-      if (!activeKey) return;
-      const text = document.getElementById('dayInput').value.trim();
-      if (text) tasks[activeKey] = { text, done: !!(tasks[activeKey] && tasks[activeKey].done) };
-      else delete tasks[activeKey];
-      saveTasks(tasks);
-      closeAllModals();
-      renderAll();
-    });
+            const status = document.getElementById("saveStatus");
+            if (status) {
+                status.classList.remove("opacity-0");
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => status.classList.add("opacity-0"), 1600);
+            }
+        }
 
-    document.getElementById('delNoteBtn').addEventListener('click', () => {
-      if (!activeKey) return;
-      delete tasks[activeKey];
-      saveTasks(tasks);
-      closeAllModals();
-      renderAll();
-    });
+        let debounceTimer = null;
+        function debouncedSaveNote(dateStr, value) {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => saveNote(dateStr, value), 400);
+        }
 
-    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeAllModals()));
-    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) closeAllModals(); }));
+        function scrollToMonth(index) {
+            const track = document.getElementById("swipeTrack");
+            const slides = track.querySelectorAll(".month-slide");
+            if (!slides[index]) return;
+            currentSlideIndex = index;
+            track.scrollTo({
+                left: slides[index].offsetLeft - track.offsetLeft,
+                behavior: "smooth"
+            });
+            updateActiveIndicators(index);
+        }
 
-    setMode(mode);
-    renderAll();
-    updateTaskCount();
-  </script>
-  <div id="iosInstallModal" class="modal-backdrop">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>iPhone / iPad တွင် App ထည့်သွင်းနည်း</h3>
-      <button class="close-btn" type="button" onclick="document.getElementById('iosInstallModal').classList.remove('open')">ပိတ်ရန်</button>
-    </div>
-    <ol style="line-height:1.8;padding-left:20px;margin:8px 0;">
-      <li>Safari အောက်ခြေရှိ <strong>Share (မျှဝေရန်)</strong> အိုင်ကွန်ကို နှိပ်ပါ။</li>
-      <li>အောက်သို့ ဆွဲချပြီး <strong>Add to Home Screen</strong> ကို ရွေးပါ။</li>
-      <li>ညာဘက်အပေါ်ထောင့်ရှိ <strong>Add</strong> ကို နှိပ်လိုက်ပါက Offline App အဖြစ် အသုံးပြုနိုင်ပါပြီ။</li>
-    </ol>
-  </div>
-</div>
+        function navigateMonth(delta) {
+            const nextIndex = Math.max(0, Math.min(calendarMonths2027.length - 1, currentSlideIndex + delta));
+            scrollToMonth(nextIndex);
+        }
 
-<script>
-  // Service Worker မှတ်ပုံတင်ခြင်း
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
+        function updateActiveIndicators(activeIdx) {
+            currentSlideIndex = activeIdx;
+            document.querySelectorAll(".month-tab").forEach((tab, idx) => {
+                if (idx === activeIdx) {
+                    tab.className = "month-tab px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-[#d4af37] text-[#3d0c11] shadow-xs transition shrink-0 whitespace-nowrap";
+                    tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                } else {
+                    tab.className = "month-tab px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium text-[#fdf6e7] hover:bg-[#7a1f28] transition shrink-0 whitespace-nowrap";
+                }
+            });
+            document.querySelectorAll(".swipe-dot").forEach((dot, idx) => {
+                dot.className = idx === activeIdx
+                    ? "swipe-dot w-6 h-2 rounded-full bg-[#6b111a] transition-all"
+                    : "swipe-dot w-2.5 h-2 rounded-full bg-[#d6c39c] transition-all";
+            });
+        }
 
-  // Install Prompt စီမံခြင်း
-  let deferredPrompt = null;
-  const installBtn = document.getElementById('installAppBtn');
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const swipeTrackEl = document.getElementById("swipeTrack");
+        let scrollSyncTimer = null;
+        swipeTrackEl.addEventListener("scroll", () => {
+            clearTimeout(scrollSyncTimer);
+            scrollSyncTimer = setTimeout(() => {
+                const slides = swipeTrackEl.querySelectorAll(".month-slide");
+                if (!slides.length) return;
+                const slideWidth = slides[0].offsetWidth;
+                if (slideWidth > 0) {
+                    const idx = Math.round(swipeTrackEl.scrollLeft / slideWidth);
+                    updateActiveIndicators(Math.max(0, Math.min(slides.length - 1, idx)));
+                }
+            }, 60);
+        });
 
-  if (!isStandalone) {
-    if (isIos) {
-      installBtn.style.display = 'inline-block';
-    }
+        function setDayFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll(".day-filter-btn").forEach(btn => {
+                btn.className = "day-filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-[#fbf7ef] border border-[#d6c39c] text-[#5c161d] hover:bg-[#f5ebd6] transition";
+            });
+            const activeBtn = document.getElementById(`filter-${filter}`);
+            if (activeBtn) {
+                activeBtn.className = "day-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#5c161d] text-[#fdf6e7] transition";
+            }
+            renderAllMonths();
+        }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-block';
-    });
+        function applyFilters() {
+            renderAllMonths();
+        }
 
-    installBtn.addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') installBtn.style.display = 'none';
-        deferredPrompt = null;
-      } else if (isIos) {
-        document.getElementById('iosInstallModal').classList.add('open');
-      }
-    });
+        function openClearModal() {
+            const modal = document.getElementById("confirmModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+        function closeClearModal() {
+            const modal = document.getElementById("confirmModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+        function confirmClearNotes() {
+            savedNotes = {};
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            renderAllMonths();
+            closeClearModal();
+        }
 
-    window.addEventListener('appinstalled', () => {
-      installBtn.style.display = 'none';
-      deferredPrompt = null;
-    });
-  }
+        // PWA Install Flow
+        let deferredInstallPrompt = null;
+        const installBtn = document.getElementById("installAppBtn");
+        const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        if (isStandalone && installBtn) installBtn.style.display = "none";
 
-  // Backup (Export JSON)
-  document.getElementById('exportBtn').addEventListener('click', () => {
-    const data = localStorage.getItem('sytn_2027_cal_tasks_v1') || '{}';
-    const blob = new Blob([data], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'sytn-2027-notes-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            if (installBtn && !isStandalone) installBtn.style.display = "flex";
+        });
 
-  // Restore (Import JSON)
-  const importFile = document.getElementById('importFile');
-  document.getElementById('importBtn').addEventListener('click', () => importFile.click());
-  importFile.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        if (typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
-        localStorage.setItem('sytn_2027_cal_tasks_v1', JSON.stringify(parsed));
-        if (typeof tasks !== 'undefined') tasks = parsed;
-        if (typeof updateTaskCount === 'function') updateTaskCount();
-        if (typeof renderAll === 'function') renderAll();
-        alert('မှတ်စုများ ပြန်ထည့်ပြီးပါပြီ။');
-      } catch {
-        alert('JSON ဖိုင်ပုံစံ မမှန်ပါ။');
-      }
-      importFile.value = '';
-    };
-    reader.readAsText(file);
-  });
-</script>
+        window.addEventListener("appinstalled", () => {
+            if (installBtn) installBtn.style.display = "none";
+            deferredInstallPrompt = null;
+        });
+
+        function triggerInstallFlow() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(({ outcome }) => {
+                    if (outcome === "accepted" && installBtn) installBtn.style.display = "none";
+                    deferredInstallPrompt = null;
+                });
+            } else {
+                const modal = document.getElementById("installModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById("installModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Backup & Restore JSON
+        document.getElementById("exportBtn").addEventListener("click", () => {
+            const data = localStorage.getItem(STORAGE_KEY) || "{}";
+            const blob = new Blob([data], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "sytn-2027-notes-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        const importFile = document.getElementById("importFile");
+        document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+        importFile.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid");
+                    savedNotes = parsed;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedNotes));
+                    renderAllMonths();
+                    alert("မှတ်စုများ ပြန်ထည့်ပြီးပါပြီ။");
+                } catch {
+                    alert("JSON ဖိုင်ပုံစံ မမှန်ပါ။");
+                }
+                importFile.value = "";
+            };
+            reader.readAsText(file);
+        });
+
+        // Register Offline Service Worker
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
+        }
+
+        // Online/Offline Badge
+        function updateOnlineStatus() {
+            const dot = document.getElementById("offlineDot");
+            const text = document.getElementById("offlineText");
+            if (navigator.onLine) {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 inline-block";
+                text.textContent = "Offline အသုံးပြုနိုင်သည်";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 inline-block";
+                text.textContent = "Offline Mode (မှတ်စုများ သိမ်းဆည်းနိုင်သည်)";
+            }
+        }
+        window.addEventListener("online", updateOnlineStatus);
+        window.addEventListener("offline", updateOnlineStatus);
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderTabsAndDots();
+            renderAllMonths();
+            updateOnlineStatus();
+        });
+    </script>
 </body>
 </html>
