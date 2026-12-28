@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sytn-2027-cal-v1';
+const CACHE_NAME = 'sytn-2027-cal-v2';
 const ASSETS = [
   './',
   './index.html',
