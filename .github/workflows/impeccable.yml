@@ -1,0 +1,55 @@
+name: Impeccable design checks
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "manifest.json"
+      - "sw.js"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/impeccable.yml"
+      - "PRODUCT.md"
+      - "DESIGN.md"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "manifest.json"
+      - "sw.js"
+      - "PRODUCT.md"
+      - "DESIGN.md"
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    name: Scan the calendar UI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Impeccable detector
+        shell: bash
+        run: |
+          set +e
+          npx --yes impeccable detect index.html --github
+          status=$?
+          set -e
+
+          # Findings (exit 2) are surfaced as GitHub annotations during the
+          # initial design pass, but do not block iteration. Scanner errors
+          # (exit 1) still fail the job.
+          if [ "$status" -eq 1 ]; then
+            exit 1
+          elif [ "$status" -eq 2 ]; then
+            echo "::warning::Impeccable reported design findings; review the annotations."
+            exit 0
+          fi
+          exit "$status"
