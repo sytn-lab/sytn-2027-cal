@@ -1,0 +1,24 @@
+{
+  "name": "Burmese Calendar PWA",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Burmese Calendar preview",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "chat.agent.enabled": true
+      }
+    }
+  },
+  "postCreateCommand": "npx --yes impeccable install --providers=copilot --scope=project"
+}
