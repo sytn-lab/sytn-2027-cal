@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          npx --yes impeccable detect index.html --github
+          npx --yes impeccable@4.13.22 detect index.html --github
           status=$?
           set -e
 

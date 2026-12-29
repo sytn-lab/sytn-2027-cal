@@ -15,10 +15,9 @@
         "GitHub.copilot-chat"
       ],
       "settings": {
-        "editor.formatOnSave": true,
         "chat.agent.enabled": true
       }
     }
   },
-  "postCreateCommand": "npx --yes impeccable install --providers=copilot --scope=project"
+  "postCreateCommand": "npx --yes impeccable@4.13.22 install --providers=copilot --scope=project"
 }
