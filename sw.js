@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sytn-2027-cal-v6';
+const CACHE_NAME = 'sytn-2027-cal-v7';
 const FONT_CACHE = 'sytn-fonts-v1';
 const ASSETS = [
   './',
