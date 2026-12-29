@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T07:55:00Z",
+  "title": "Design System: Sytnar 2027 Calendar",
+  "extensions": {
+    "colorMeta": {
+      "temple-maroon": {
+        "role": "primary",
+        "displayName": "Temple Maroon",
+        "canonical": "#5c161d",
+        "tonalRamp": [
+          "#1a0508",
+          "#2e0a0f",
+          "#421016",
+          "#5c161d",
+          "#7a2a33",
+          "#9a4a54",
+          "#c08a92",
+          "#e8d0d4"
+        ]
+      },
+      "maroon-rich": {
+        "role": "secondary",
+        "displayName": "Maroon Rich",
+        "canonical": "#7a1f28",
+        "tonalRamp": [
+          "#240609",
+          "#3d0d12",
+          "#57161d",
+          "#7a1f28",
+          "#98404a",
+          "#b86a73",
+          "#d4a3a9",
+          "#f0d8db"
+        ]
+      },
+      "royal-gold": {
+        "role": "accent",
+        "displayName": "Royal Gold",
+        "canonical": "#d4af37",
+        "tonalRamp": [
+          "#3d2f05",
+          "#5c470a",
+          "#7a5f0f",
+          "#997714",
+          "#b8941f",
+          "#d4af37",
+          "#e3c86a",
+          "#f5ebd6"
+        ]
+      },
+      "old-parchment": {
+        "role": "neutral-bg",
+        "displayName": "Old Parchment",
+        "canonical": "#fbf7ef",
+        "tonalRamp": [
+          "#3a352c",
+          "#5c5648",
+          "#7e7664",
+          "#a89e88",
+          "#c9c0ab",
+          "#e3dccb",
+          "#f1ece0",
+          "#fbf7ef"
+        ]
+      },
+      "ink-charcoal": {
+        "role": "text",
+        "displayName": "Ink Charcoal",
+        "canonical": "#262220",
+        "tonalRamp": [
+          "#0a0908",
+          "#141210",
+          "#1e1b19",
+          "#262220",
+          "#3d3835",
+          "#5c5550",
+          "#8a817a",
+          "#c4bcb4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The ပြက္ခဒိန် title and year badges. ExtraBold 800, 30-36px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Day information — dates, lunar text, day names. Medium 500, 12-14px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "subtle-button",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Subtle elevation on buttons and tabs"
+      },
+      {
+        "name": "header-anchor",
+        "value": "0 2px 5px rgba(76,9,16,0.25)",
+        "purpose": "Maroon-tinted anchor shadow on month headers"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default transition timing for hover/focus states"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "calendar-2col",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Day Pill — Regular",
+      "kind": "chip",
+      "refersTo": "pill-regular",
+      "description": "Cream pill showing an ordinary day's date or lunar info.",
+      "html": "<span class=\"ds-pill ds-pill-regular\">1-1-27</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 11px; text-align: center; border: 1.1px solid; } .ds-pill-regular { background-color: #fffdf9; border-color: #d6c39c; color: #2b2520; }"
+    },
+    {
+      "name": "Day Pill — Holiday",
+      "kind": "chip",
+      "refersTo": "pill-holiday",
+      "description": "Red gradient pill for public holidays and special days.",
+      "html": "<span class=\"ds-pill ds-pill-holiday\">25-12-27</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 11px; text-align: center; border: 1.3px solid; font-weight: 700; } .ds-pill-holiday { background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); border-color: #fecdd3; color: #ffffff; }"
+    },
+    {
+      "name": "Day Pill — Sabbath",
+      "kind": "chip",
+      "refersTo": "pill-sabbath",
+      "description": "Amber gradient pill for Uposatha (Buddhist sabbath) days.",
+      "html": "<span class=\"ds-pill ds-pill-sabbath\">15-1-27</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 11px; text-align: center; border: 1.2px solid; font-weight: 700; } .ds-pill-sabbath { background: linear-gradient(135deg, #b45309 0%, #92400e 100%); border-color: #fde047; color: #fffbeb; }"
+    },
+    {
+      "name": "Day Pill — Weekend",
+      "kind": "chip",
+      "refersTo": "pill-weekend",
+      "description": "Warm neutral pill for Saturday and Sunday.",
+      "html": "<span class=\"ds-pill ds-pill-weekend\">3-1-27</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 8px; padding: 2px 8px; font-size: 11px; text-align: center; border: 1.1px solid; font-weight: 600; } .ds-pill-weekend { background-color: #f4efe6; border-color: #c5b496; color: #3f362c; }"
+    },
+    {
+      "name": "Month Header Pill",
+      "kind": "custom",
+      "refersTo": "pill-header",
+      "description": "Deep maroon gradient header bar for each month section.",
+      "html": "<div class=\"ds-month-header\"><h2 class=\"ds-month-title\">Jan | ဇန်နဝါရီ</h2><span class=\"ds-lunar-header\">နတ်တော်/ပြာသို</span></div>",
+      "css": ".ds-month-header { background: linear-gradient(135deg, #6b111a 0%, #4c0910 100%); border: 1.3px solid #eab308; border-radius: 12px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(76,9,16,0.25); } .ds-month-title { color: #fef9c3; font-size: 14px; font-weight: 800; margin: 0; } .ds-lunar-header { color: #fef3c7; background: rgba(66,9,15,0.7); border: 1px solid rgba(251,191,36,0.4); border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Note Input",
+      "kind": "input",
+      "refersTo": "note-input",
+      "description": "Underline-style input for per-day personal notes.",
+      "html": "<input type=\"text\" class=\"ds-note-input\" placeholder=\"လုပ်ဆောင်ရန် လုပ်ငန်းကိစ္စ ရေးမှတ်ရန်...\" />",
+      "css": ".ds-note-input { flex: 1; background: transparent; border: none; border-bottom: 1px dotted #a38b63; border-radius: 2px; padding: 2px 6px; font-size: 12px; color: #262220; outline: none; } .ds-note-input::placeholder { color: rgba(168,148,116,0.8); } .ds-note-input:focus { border-bottom-style: solid; border-bottom-color: #6b111a; background: rgba(255,255,255,0.9); box-shadow: 0 0 0 2px rgba(107,17,26,0.5); }"
+    },
+    {
+      "name": "Label Badge",
+      "kind": "chip",
+      "refersTo": "label-badge",
+      "description": "Small badge for special day labels like holiday names.",
+      "html": "<span class=\"ds-badge ds-badge-holiday\">ခရစ္စမတ်နေ့</span>",
+      "css": ".ds-badge { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; border: 1px solid; } .ds-badge-holiday { background-color: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }"
+    },
+    {
+      "name": "Month Tab",
+      "kind": "button",
+      "refersTo": "month-tab",
+      "description": "Quick-jump tab in the navigation bar for switching months.",
+      "html": "<button class=\"ds-month-tab ds-month-tab-active\">Jan (နတ်တော်/ပြာသို)</button>",
+      "css": ".ds-month-tab { border: none; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 500; background: transparent; color: #fdf6e7; cursor: pointer; transition: background 0.2s; white-space: nowrap; } .ds-month-tab:hover { background: #7a1f28; } .ds-month-tab-active { background: #d4af37; color: #3d0c11; font-weight: 700; } .ds-month-tab:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }"
+    },
+    {
+      "name": "Install Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold gradient call-to-action for installing the PWA.",
+      "html": "<button class=\"ds-btn-primary\">App ထည့်သွင်းရန်</button>",
+      "css": ".ds-btn-primary { border: none; border-radius: 12px; padding: 6px 12px; font-size: 12px; font-weight: 700; background: linear-gradient(90deg, #d4af37 0%, #b8860b 100%); color: #2b090c; cursor: pointer; transition: filter 0.2s; display: inline-flex; align-items: center; gap: 6px; } .ds-btn-primary:hover { filter: brightness(1.05); } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:focus-visible { outline: 2px solid #5c161d; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Temple Manuscript",
+    "overview": "This design system evokes the tradition of the Burmese temple manuscript — hand-copied palm-leaf texts illuminated with gold leaf and bounded by deep maroon lacquer. Just as a scribe would pair rigorous legibility with ceremonial ornament, this calendar pairs practical daily utility (notes, search, offline access) with the visual dignity of a religious artifact.\n\nThe parchment-toned background recalls aged rice paper; the kanote ornamental dividers echo the decorative borders found on traditional Burmese manuscripts. Maroon and gold — the colors of monastic robes and temple ornament — frame every element without overwhelming the content.",
+    "keyCharacteristics": [
+      "Warm parchment surfaces with deep maroon and gold accents",
+      "Ornamental kanote dividers as signature decorative elements",
+      "Flat construction — borders and tonal color blocks, minimal shadows",
+      "Burmese script-first typography with Latin month labels as secondary",
+      "Day-type color coding: maroon (header), red (holiday), amber (sabbath), warm neutral (weekend)"
+    ],
+    "rules": [
+      {
+        "name": "The Two-Tone Rule",
+        "body": "Every colored element uses a two-tone treatment: a gradient or solid fill paired with a contrasting border (gold on maroon, pale red on holiday red, yellow on amber). This keeps the flat design readable and gives each element a \"framed\" manuscript quality.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use Temple Maroon (#5c161d) for primary structural elements (nav, headers, headings)",
+      "Do use Royal Gold (#d4af37) for accents, borders, and active states",
+      "Do pair every colored fill with a contrasting border (the Two-Tone Rule)",
+      "Do use Old Parchment (#fbf7ef) for page background and Card Cream (#fffdf9) for cards",
+      "Do use Noto Sans Myanmar for all Burmese text",
+      "Do use the kanote divider to frame major sections",
+      "Do color-code days by type: red (holiday), amber (sabbath), warm neutral (weekend), cream (regular)"
+    ],
+    "donts": [
+      "Don't use drop shadows on cards or rows — rely on borders and tonal contrast",
+      "Don't use gray for secondary text — use warm brown (#6e5638) instead",
+      "Don't mix in cool colors — the palette is warm throughout",
+      "Don't use gradient text — use weight or size for emphasis",
+      "Don't place text directly on gradients without a border or solid backing"
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "b4381ad17fe32036057ada15bff9cf2edb339e1f5f5a6bf8d5e81c45b7c42bfa"
+  }
+}
