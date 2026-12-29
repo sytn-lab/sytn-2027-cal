@@ -38,6 +38,8 @@ colors:
   weekend-border: "#c5b496"
   weekend-text: "#3f362c"
   danger-red: "#8c232d"
+  success-green: "#34d399"
+  success-text: "#047857"
   white: "#ffffff"
 typography:
   display:
@@ -46,11 +48,23 @@ typography:
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "Noto Sans Myanmar, Padauk, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 800
+  title:
+    fontFamily: "Noto Sans Myanmar, Padauk, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
   body:
     fontFamily: "Noto Sans Myanmar, Padauk, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.5
+  label:
+    fontFamily: "Noto Sans Myanmar, Padauk, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
 rounded:
   xs: "4px"
   sm: "8px"
