@@ -183,6 +183,9 @@ Horizontal tab bar for quick month jumping. Active tab highlighted in gold with 
 ### Navigation Bar
 Sticky top bar in deep maroon with gold bottom border. Contains logo badge, offline status indicator, month tabs, and action buttons (install, backup, restore, print).
 
+### Monastery Identity Lockup
+The main calendar header groups the monastery name, address, calendar title, and year into one text stack beside a gold-framed emblem. On narrow screens the emblem sits above that stack; from 640px upward it sits beside it. Its frame scales from 160px to 224px on narrow screens and 192px to 240px on wider screens, matching the height of the complete text stack. Source-image margins are cropped visually so the artwork nearly fills the frame.
+
 ### Modals
 Centered dialogs with cream background, gold border, and 16px radius. Used for install instructions and clear-notes confirmation. Backdrop dims the page.
 
